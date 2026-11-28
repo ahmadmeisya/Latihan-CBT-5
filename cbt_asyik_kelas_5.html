@@ -1,0 +1,3357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT Asyik — Latihan Ujian Kelas 5 SD/MI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Fredoka"', '"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 12px 32px -12px rgba(79, 70, 229, 0.16)',
+            'card': '0 4px 20px -2px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(8px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- ==================== HEADER UTAMA ==================== -->
+  <header class="bg-white border-b border-slate-200/80 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-cyan-500 flex items-center justify-center text-white shadow-md shrink-0">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 14v7" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-bold text-lg sm:text-xl text-slate-900 truncate">CBT Asyik</h1>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-indigo-50 text-indigo-700 border border-indigo-200 shrink-0">
+              Kelas 5 SD/MI
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 truncate">Simulasi Ujian Berbasis Stimulus (PG, Menjodohkan, Benar-Salah)</p>
+        </div>
+      </div>
+
+      <!-- Area Kanan Header (Dinamis: Timer saat ujian / Tombol Bank Soal saat non-ujian) -->
+      <div id="header-right-area" class="flex items-center gap-2 sm:gap-3 shrink-0"></div>
+    </div>
+  </header>
+
+  <!-- ==================== AREA KONTEN UTAMA ==================== -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== 1. LAYAR AWAL / PERSIAPAN UJIAN ==================== -->
+    <section id="view-setup" class="animate-pop-in space-y-6">
+      <!-- Banner Sambutan -->
+      <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 rounded-3xl p-6 sm:p-8 text-white shadow-soft relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/20 backdrop-blur-xs text-xs sm:text-sm font-bold mb-3">
+            <span>🎯</span> Simulasi CBT Asyik Kelas 5 SD/MI • 75 Soal Stimulus
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold leading-tight mb-2">
+            Latihan Soal Stimulus Lengkap &amp; Terarah!
+          </h2>
+          <p class="text-indigo-50 text-sm sm:text-base leading-relaxed">
+            Setiap soal dilengkapi bacaan, tabel, atau situasi sehari-hari dengan tipe <strong>Pilihan Ganda</strong>, <strong>Menjodohkan</strong>, dan <strong>Benar-Salah</strong>. Baca stimulus dengan teliti lalu kerjakan sebaik mungkin!
+          </p>
+        </div>
+        <div class="hidden md:block absolute -right-12 -bottom-16 w-60 h-60 rounded-full bg-white/10"></div>
+        <div class="hidden md:block absolute right-28 -top-12 w-36 h-36 rounded-full bg-white/10"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Form Konfigurasi Ujian (7 Kolom) -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-card">
+          <div class="flex items-center gap-3 pb-4 mb-6 border-b border-slate-100">
+            <span class="w-9 h-9 rounded-xl bg-indigo-100 text-indigo-700 font-display font-bold flex items-center justify-center text-base">1</span>
+            <div>
+              <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900">Pengaturan Peserta &amp; Mapel</h3>
+              <p class="text-xs text-slate-500">Pilih mata pelajaran dan waktu pengerjaan yang diinginkan</p>
+            </div>
+          </div>
+
+          <form id="setup-form" class="space-y-5" novalidate>
+            <!-- Nama Siswa -->
+            <div>
+              <label for="input-nama" class="block text-sm font-bold text-slate-700 mb-2">
+                Nama Lengkap Siswa <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="input-nama"
+                placeholder="Contoh: Nabila Zahra atau Bagas Aditya"
+                class="w-full px-4 py-3.5 text-base rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition font-semibold text-slate-900 placeholder:text-slate-400"
+              />
+              <p id="error-nama" class="hidden mt-1.5 text-xs sm:text-sm font-bold text-rose-600">
+                ⚠️ Nama lengkap siswa wajib diisi sebelum memulai ujian.
+              </p>
+            </div>
+
+            <!-- Sekolah / Kelas & Mata Pelajaran -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="input-sekolah-kelas" class="block text-sm font-bold text-slate-700 mb-2">
+                  Asal Sekolah / Madrasah &amp; Kelas
+                </label>
+                <input
+                  type="text"
+                  id="input-sekolah-kelas"
+                  value="Kelas 5 SD/MI"
+                  placeholder="Contoh: Kelas 5A - SDN / MIN Harapan Bangsa"
+                  class="w-full px-4 py-3.5 text-base rounded-2xl border-2 border-slate-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition font-semibold text-slate-800"
+                />
+              </div>
+
+              <div>
+                <label for="select-mapel" class="block text-sm font-bold text-slate-700 mb-2">
+                  Mata Pelajaran (25 Soal/Mapel)
+                </label>
+                <select
+                  id="select-mapel"
+                  class="w-full px-4 py-3.5 text-base rounded-2xl border-2 border-slate-200 bg-white focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10 outline-none transition font-bold text-slate-800 cursor-pointer"
+                >
+                  <option value="IPAS" selected>IPAS (Ilmu Pengetahuan Alam &amp; Sosial)</option>
+                  <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+                  <option value="Matematika">Matematika</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Durasi Ujian (Preset + Custom) -->
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <label class="block text-sm font-bold text-slate-700">
+                  Durasi Waktu Ujian (Menit)
+                </label>
+                <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2.5 py-0.5 rounded-full">
+                  Rekomendasi: 40 menit
+                </span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5" id="durasi-preset-group">
+                <button type="button" data-min="30" class="durasi-preset-btn py-3 px-2.5 rounded-2xl border-2 border-slate-200 font-bold text-sm text-slate-700 hover:border-indigo-300 transition cursor-pointer">
+                  30 Menit
+                </button>
+                <button type="button" data-min="40" class="durasi-preset-btn py-3 px-2.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 font-bold text-sm text-indigo-700 transition cursor-pointer">
+                  40 Menit
+                </button>
+                <button type="button" data-min="45" class="durasi-preset-btn py-3 px-2.5 rounded-2xl border-2 border-slate-200 font-bold text-sm text-slate-700 hover:border-indigo-300 transition cursor-pointer">
+                  45 Menit
+                </button>
+                <button type="button" data-min="60" class="durasi-preset-btn py-3 px-2.5 rounded-2xl border-2 border-slate-200 font-bold text-sm text-slate-700 hover:border-indigo-300 transition cursor-pointer">
+                  60 Menit
+                </button>
+                <div class="col-span-2 sm:col-span-1 flex items-center">
+                  <input
+                    type="number"
+                    id="input-durasi-custom"
+                    min="5"
+                    max="180"
+                    value="40"
+                    title="Atur durasi kustom dalam menit"
+                    class="w-full py-2.5 px-3 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 outline-none font-bold text-sm text-center text-slate-800"
+                  />
+                </div>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-1.5">
+                Klik preset waktu atau ketik angka menit kustom (5–180 menit). Timer merah muncul saat sisa waktu di bawah 5 menit.
+              </p>
+            </div>
+
+            <!-- Ringkasan Komposisi Soal Mapel Terpilih -->
+            <div id="setup-mapel-summary" class="rounded-2xl bg-slate-50 border border-slate-200/80 p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700" id="summary-mapel-title">
+                  Komposisi Soal: IPAS
+                </span>
+                <span class="text-xs font-bold text-slate-600" id="summary-total-soal">Total: 25 Soal</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                <div class="bg-white p-2 rounded-xl border border-slate-200/70">
+                  <span class="block font-extrabold text-indigo-700 text-sm" id="summary-count-pg">15</span>
+                  <span class="text-slate-600 font-semibold">Pilihan Ganda</span>
+                </div>
+                <div class="bg-white p-2 rounded-xl border border-slate-200/70">
+                  <span class="block font-extrabold text-blue-700 text-sm" id="summary-count-match">5</span>
+                  <span class="text-slate-600 font-semibold">Menjodohkan</span>
+                </div>
+                <div class="bg-white p-2 rounded-xl border border-slate-200/70">
+                  <span class="block font-extrabold text-emerald-700 text-sm" id="summary-count-tf">5</span>
+                  <span class="text-slate-600 font-semibold">Benar-Salah</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tombol Mulai Ujian -->
+            <button
+              type="submit"
+              id="btn-mulai-ujian"
+              class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 active:translate-y-0.5 text-white font-display font-bold text-lg sm:text-xl shadow-lg shadow-indigo-500/25 transition flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <span>🚀</span>
+              <span>Mulai Ujian</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Kolom Kanan: Info Format Soal & Mode Guru (5 Kolom) -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="bg-white rounded-3xl p-6 border border-slate-200/80 shadow-card space-y-4">
+            <h3 class="font-display font-bold text-lg text-slate-900 flex items-center gap-2">
+              <span>🧩</span> 3 Tipe Soal Berbasis Stimulus
+            </h3>
+            <div class="space-y-3 text-xs sm:text-sm text-slate-600">
+              <div class="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100">
+                <p class="font-extrabold text-indigo-950 mb-0.5">1. Pilihan Ganda (A, B, C, D)</p>
+                <p>Pahami bacaan, tabel, atau peristiwa di kotak stimulus lalu pilih satu jawaban paling tepat.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-blue-50/60 border border-blue-100">
+                <p class="font-extrabold text-blue-950 mb-0.5">2. Menjodohkan</p>
+                <p>Pasangkan setiap pernyataan atau bagian di sebelah kiri dengan pasangan yang sesuai pada pilihan yang tersedia.</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-100">
+                <p class="font-extrabold text-emerald-950 mb-0.5">3. Benar-Salah</p>
+                <p>Tentukan apakah setiap pernyataan berdasarkan stimulus bernilai <strong>Benar</strong> atau <strong>Salah</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-amber-50/90 rounded-3xl p-6 border border-amber-200/80 shadow-card">
+            <div class="flex items-start gap-3">
+              <span class="text-2xl">👩‍🏫</span>
+              <div class="space-y-2">
+                <h3 class="font-display font-bold text-lg text-amber-950">Mode Guru (Bank Soal 75 Butir)</h3>
+                <p class="text-xs sm:text-sm text-amber-900/85 leading-relaxed">
+                  Kelola seluruh 75 soal bawaan Kelas 5 SD/MI (25 soal IPAS, 25 Bahasa Indonesia, 25 Matematika), tambah soal baru, edit stimulus/kunci jawaban, atau reset ke bank soal bawaan.
+                </p>
+                <button
+                  type="button"
+                  id="btn-setup-open-bank"
+                  class="mt-2 py-3 px-4 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm shadow-sm transition inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <span>📚</span>
+                  <span>Buka Mode Guru</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. LAYAR UJIAN CBT ==================== -->
+    <section id="view-exam" class="hidden animate-pop-in space-y-5">
+      <!-- Baris Status Peserta & Progress -->
+      <div class="bg-white rounded-2xl p-4 sm:px-6 border border-slate-200/80 shadow-card flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <span id="exam-mapel-badge" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 text-white font-display font-bold text-xs sm:text-sm shrink-0">
+            IPAS
+          </span>
+          <div class="min-w-0">
+            <p class="font-bold text-slate-900 text-sm sm:text-base truncate" id="exam-student-name">Nama Siswa</p>
+            <p class="text-xs text-slate-500 truncate" id="exam-student-class">Kelas 5 SD/MI</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-3 text-xs sm:text-sm font-bold">
+          <div class="bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-xl border border-emerald-200">
+            Terjawab: <span id="exam-count-answered" class="font-extrabold">0</span>/<span id="exam-count-total">0</span>
+          </div>
+          <div class="bg-amber-50 text-amber-800 px-3 py-1.5 rounded-xl border border-amber-200">
+            Ragu-Ragu: <span id="exam-count-doubt" class="font-extrabold">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layout Ujian: Kotak Stimulus & Jawaban (8 Kolom) + Palet Nomor (4 Kolom) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Kolom Kiri: Soal -->
+        <div class="lg:col-span-8 bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/80 shadow-card space-y-5">
+          <!-- Meta Nomor & Tipe Soal -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="q-number-label" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white font-display font-bold text-sm sm:text-base">
+                Soal 1 dari 25
+              </span>
+              <span id="q-type-badge" class="px-3 py-1.5 rounded-xl bg-indigo-50 text-indigo-700 border border-indigo-200 font-extrabold text-xs sm:text-sm">
+                Pilihan Ganda
+              </span>
+            </div>
+            <span id="q-status-pill" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600">
+              Belum Dijawab
+            </span>
+          </div>
+
+          <!-- Kotak Stimulus (Bacaan / Tabel / Situasi) -->
+          <div class="rounded-2xl bg-sky-50/75 border-2 border-sky-200/80 p-4 sm:p-5 space-y-2">
+            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-sky-800">
+              <span>📄</span>
+              <span>Stimulus Bacaan / Informasi</span>
+            </div>
+            <div id="q-stimulus-content" class="text-sm sm:text-base text-slate-800 leading-relaxed space-y-2"></div>
+          </div>
+
+          <!-- Pertanyaan Utama -->
+          <div id="q-prompt-text" class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug"></div>
+
+          <!-- Area Jawaban Interaktif (PG / Menjodohkan / Benar-Salah) -->
+          <div id="q-answer-area" class="pt-1"></div>
+
+          <!-- Navigasi Sebelumnya / Ragu-Ragu / Selanjutnya -->
+          <div class="pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <button
+              type="button"
+              id="btn-q-prev"
+              class="py-3.5 px-5 rounded-2xl border-2 border-slate-200 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none font-bold text-sm sm:text-base text-slate-700 transition flex items-center gap-2 cursor-pointer"
+            >
+              <span>⬅️</span>
+              <span>Sebelumnya</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-q-doubt"
+              class="py-3.5 px-5 rounded-2xl border-2 border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold text-sm sm:text-base transition flex items-center gap-2 cursor-pointer"
+            >
+              <span id="btn-doubt-icon">🤔</span>
+              <span id="btn-doubt-text">Ragu-Ragu</span>
+            </button>
+
+            <button
+              type="button"
+              id="btn-q-next"
+              class="py-3.5 px-5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:pointer-events-none text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-500/20 transition flex items-center gap-2 cursor-pointer"
+            >
+              <span>Selanjutnya</span>
+              <span>➡️</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Palet Nomor Soal & Tombol Kumpulkan -->
+        <aside class="lg:col-span-4 bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/80 shadow-card space-y-5">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-base sm:text-lg text-slate-900">Palet Nomor Soal</h3>
+            <span class="text-xs font-semibold text-slate-500">Klik untuk lompat</span>
+          </div>
+
+          <div id="exam-number-palette" class="grid grid-cols-5 gap-2 max-h-72 overflow-y-auto custom-scroll p-1"></div>
+
+          <!-- Legenda Status -->
+          <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 space-y-2 text-xs font-bold text-slate-600">
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-md bg-white border-2 border-slate-300 inline-block"></span>
+                Belum Dijawab
+              </span>
+              <span id="legend-unanswered">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-md bg-emerald-500 inline-block"></span>
+                Terjawab
+              </span>
+              <span id="legend-answered">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-md bg-amber-400 inline-block"></span>
+                Ragu-Ragu
+              </span>
+              <span id="legend-doubt">0</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="flex items-center gap-2">
+                <span class="w-4 h-4 rounded-md ring-2 ring-indigo-600 bg-indigo-50 inline-block"></span>
+                Aktif (Sedang Dibuka)
+              </span>
+              <span>1</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="btn-open-submit-modal"
+            class="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-display font-bold text-base sm:text-lg shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>✅</span>
+            <span>Selesai &amp; Kumpulkan</span>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. LAYAR HASIL & PEMBAHASAN ==================== -->
+    <section id="view-result" class="hidden animate-pop-in space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card space-y-6">
+        <!-- Ringkasan Skor Utama -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-slate-100">
+          <div class="space-y-1.5">
+            <span id="res-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-100 text-emerald-800">
+              🏆 Hasil Latihan CBT
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+              Rekap Nilai &amp; Evaluasi Belajar
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600">
+              Siswa: <strong id="res-student-name" class="text-slate-900">-</strong> •
+              <span id="res-student-meta">-</span>
+            </p>
+            <p id="res-time-note" class="text-xs font-semibold text-slate-500"></p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-slate-50 p-4 sm:p-5 rounded-3xl border border-slate-200/80 self-start md:self-auto">
+            <div id="res-score-circle" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex flex-col items-center justify-center shadow-lg shrink-0">
+              <span class="text-[11px] uppercase tracking-wider font-bold opacity-85">Nilai</span>
+              <span id="res-score-value" class="font-display text-3xl sm:text-4xl font-bold leading-none mt-0.5">0</span>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-600 max-w-[200px]">
+              <p class="font-extrabold text-slate-900 text-sm sm:text-base mb-1" id="res-encouragement-title">Semangat!</p>
+              <p id="res-encouragement-desc" class="leading-snug"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ringkasan Benar / Salah / Kosong -->
+        <div class="grid grid-cols-3 gap-3 sm:gap-5">
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200/80 p-4 text-center">
+            <p class="text-xs sm:text-sm font-bold text-emerald-700">Benar</p>
+            <p id="res-count-correct" class="font-display text-2xl sm:text-4xl font-bold text-emerald-600 mt-1">0</p>
+          </div>
+          <div class="rounded-2xl bg-rose-50 border border-rose-200/80 p-4 text-center">
+            <p class="text-xs sm:text-sm font-bold text-rose-700">Salah</p>
+            <p id="res-count-wrong" class="font-display text-2xl sm:text-4xl font-bold text-rose-600 mt-1">0</p>
+          </div>
+          <div class="rounded-2xl bg-slate-100 border border-slate-200 p-4 text-center">
+            <p class="text-xs sm:text-sm font-bold text-slate-600">Tidak Dijawab</p>
+            <p id="res-count-empty" class="font-display text-2xl sm:text-4xl font-bold text-slate-700 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Rincian Per Tipe Soal (PG, Menjodohkan, Benar-Salah) -->
+        <div>
+          <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-500 mb-3">
+            Rincian Capaian per Tipe Soal
+          </h3>
+          <div id="res-type-breakdown" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Tombol Aksi Ulangi / Ganti Mapel -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button
+            type="button"
+            id="btn-retry-exam"
+            class="flex-1 sm:flex-initial py-3.5 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-md shadow-indigo-500/20 transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>🔄</span>
+            <span>Ulangi Latihan</span>
+          </button>
+          <button
+            type="button"
+            id="btn-change-subject"
+            class="flex-1 sm:flex-initial py-3.5 px-6 rounded-2xl border-2 border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>📚</span>
+            <span>Ganti Mapel</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pembahasan Lengkap Per Butir Soal -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+          <div>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">
+              📖 Pembahasan Soal per Butir
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Bandingkan jawaban kamu dengan kunci jawaban dan baca pembahasannya.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-2xl" id="review-filter-group">
+            <button type="button" data-filter="ALL" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-sm cursor-pointer">
+              Semua Soal
+            </button>
+            <button type="button" data-filter="NEEDS_STUDY" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">
+              Perlu Dipelajari
+            </button>
+            <button type="button" data-filter="FULL_CORRECT" class="review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer">
+              Benar Penuh
+            </button>
+          </div>
+        </div>
+
+        <div id="res-review-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MODE GURU (KELOLA BANK SOAL 75 BUTIR) ==================== -->
+    <section id="view-teacher" class="hidden animate-pop-in space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-card space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-slate-100">
+          <div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 mb-2">
+              👩‍🏫 Mode Guru • Bank Soal Kelas 5 SD/MI
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">Kelola Bank Soal</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Lihat seluruh soal, saring berdasarkan mapel/tipe, tambah soal baru, edit, hapus, atau reset ke 75 soal bawaan.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              id="btn-teacher-add-q"
+              class="py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>➕</span>
+              <span>Tambah Soal</span>
+            </button>
+            <button
+              type="button"
+              id="btn-teacher-reset-q"
+              class="py-3 px-4 rounded-2xl border-2 border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>♻️</span>
+              <span>Reset Bawaan (75 Soal)</span>
+            </button>
+            <button
+              type="button"
+              id="btn-teacher-back"
+              class="py-3 px-4 rounded-2xl border-2 border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer"
+            >
+              ⬅️ Kembali
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter Mapel & Tipe Soal -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="teacher-filter-mapel" class="block text-xs font-extrabold uppercase text-slate-500 mb-1.5">
+              Filter Mata Pelajaran
+            </label>
+            <select
+              id="teacher-filter-mapel"
+              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-800 cursor-pointer"
+            >
+              <option value="ALL">Semua Mata Pelajaran</option>
+              <option value="IPAS">IPAS</option>
+              <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+              <option value="Matematika">Matematika</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="teacher-filter-type" class="block text-xs font-extrabold uppercase text-slate-500 mb-1.5">
+              Filter Tipe Soal
+            </label>
+            <select
+              id="teacher-filter-type"
+              class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-slate-800 cursor-pointer"
+            >
+              <option value="ALL">Semua Tipe Soal</option>
+              <option value="PG">Pilihan Ganda (PG)</option>
+              <option value="MATCHING">Menjodohkan</option>
+              <option value="TF">Benar-Salah</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-500">
+          <span id="teacher-filtered-count">Menampilkan 0 soal</span>
+          <span id="teacher-total-bank-count">Total Bank Soal: 75</span>
+        </div>
+
+        <div id="teacher-question-list" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL 1: KONFIRMASI KUMPULKAN UJIAN ==================== -->
+  <div id="modal-submit-exam" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 animate-pop-in space-y-5">
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 text-3xl flex items-center justify-center mx-auto">
+          📋
+        </div>
+        <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-900">Kumpulkan Jawaban Ujian?</h3>
+        <p class="text-sm text-slate-600" id="submit-modal-summary"></p>
+      </div>
+
+      <div id="submit-modal-warnings" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-xs sm:text-sm text-amber-950 font-bold"></div>
+
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button
+          type="button"
+          id="btn-cancel-submit-modal"
+          class="py-3.5 px-4 rounded-2xl border-2 border-slate-200 hover:bg-slate-50 font-bold text-sm sm:text-base text-slate-700 transition cursor-pointer"
+        >
+          Periksa Lagi
+        </button>
+        <button
+          type="button"
+          id="btn-confirm-submit-modal"
+          class="py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 font-bold text-sm sm:text-base text-white shadow-md shadow-emerald-500/20 transition cursor-pointer"
+        >
+          Ya, Kumpulkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: TAMBAH / EDIT SOAL (PG, MENJODOHKAN, BENAR-SALAH) ==================== -->
+  <div id="modal-q-editor" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-slate-100 animate-pop-in my-8">
+      <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-100">
+        <div>
+          <h3 id="q-editor-title" class="font-display text-xl sm:text-2xl font-bold text-slate-900">Tambah Soal Baru</h3>
+          <p class="text-xs text-slate-500">Lengkapi stimulus, pertanyaan, kunci jawaban, dan pembahasan</p>
+        </div>
+        <button
+          type="button"
+          id="btn-close-q-editor"
+          class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <form id="form-q-editor" class="space-y-4" novalidate>
+        <input type="hidden" id="q-edit-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="q-edit-mapel" class="block text-xs font-extrabold text-slate-700 mb-1.5">Mata Pelajaran</label>
+            <select id="q-edit-mapel" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm">
+              <option value="IPAS">IPAS</option>
+              <option value="Bahasa Indonesia">Bahasa Indonesia</option>
+              <option value="Matematika">Matematika</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="q-edit-type" class="block text-xs font-extrabold text-slate-700 mb-1.5">Tipe Soal</label>
+            <select id="q-edit-type" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm">
+              <option value="PG">Pilihan Ganda (PG)</option>
+              <option value="MATCHING">Menjodohkan</option>
+              <option value="TF">Benar-Salah</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="q-edit-stimulus" class="block text-xs font-extrabold text-slate-700 mb-1.5">
+            Teks Stimulus (Bacaan / Data / Situasi) <span class="text-rose-500">*</span>
+          </label>
+          <textarea
+            id="q-edit-stimulus"
+            rows="3"
+            placeholder="Tuliskan bacaan singkat, data, atau situasi sehari-hari untuk stimulus soal..."
+            class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 outline-none text-sm"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="q-edit-prompt" class="block text-xs font-extrabold text-slate-700 mb-1.5">
+            Pertanyaan / Instruksi Soal <span class="text-rose-500">*</span>
+          </label>
+          <textarea
+            id="q-edit-prompt"
+            rows="2"
+            placeholder="Tuliskan pertanyaan utama..."
+            class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 outline-none text-sm font-semibold"
+          ></textarea>
+        </div>
+
+        <!-- Sub-form Khusus PG -->
+        <div id="editor-fields-pg" class="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
+          <p class="text-xs font-extrabold uppercase text-indigo-700">Pilihan Jawaban &amp; Kunci (PG)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" id="pg-opt-a" placeholder="Pilihan A" class="px-3.5 py-2 rounded-xl border-2 border-slate-200 bg-white text-sm" />
+            <input type="text" id="pg-opt-b" placeholder="Pilihan B" class="px-3.5 py-2 rounded-xl border-2 border-slate-200 bg-white text-sm" />
+            <input type="text" id="pg-opt-c" placeholder="Pilihan C" class="px-3.5 py-2 rounded-xl border-2 border-slate-200 bg-white text-sm" />
+            <input type="text" id="pg-opt-d" placeholder="Pilihan D" class="px-3.5 py-2 rounded-xl border-2 border-slate-200 bg-white text-sm" />
+          </div>
+          <div>
+            <label for="pg-key-select" class="block text-xs font-bold text-slate-700 mb-1">Kunci Jawaban Benar</label>
+            <select id="pg-key-select" class="w-full sm:w-48 px-3.5 py-2 rounded-xl border-2 border-slate-200 bg-white font-bold text-sm text-emerald-700">
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Sub-form Khusus Menjodohkan -->
+        <div id="editor-fields-matching" class="hidden space-y-3 bg-blue-50/60 p-4 rounded-2xl border border-blue-200/80">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-extrabold uppercase text-blue-800">Pasangan Menjodohkan (3 Baris)</p>
+            <span class="text-[11px] text-blue-700 font-semibold">Tiap baris memiliki pernyataan kiri &amp; pasangan benarnya</span>
+          </div>
+          <div id="matching-editor-rows" class="space-y-2.5"></div>
+          <div>
+            <label for="matching-extra-choices" class="block text-xs font-bold text-slate-700 mb-1">
+              Pilihan Pengecoh / Tambahan (Pisahkan dengan koma, opsional)
+            </label>
+            <input
+              type="text"
+              id="matching-extra-choices"
+              placeholder="Contoh: Energi angin, Kalimat majemuk setara"
+              class="w-full px-3.5 py-2 rounded-xl border-2 border-slate-200 bg-white text-sm"
+            />
+          </div>
+        </div>
+
+        <!-- Sub-form Khusus Benar-Salah -->
+        <div id="editor-fields-tf" class="hidden space-y-3 bg-emerald-50/60 p-4 rounded-2xl border border-emerald-200/80">
+          <p class="text-xs font-extrabold uppercase text-emerald-800">Daftar Pernyataan Benar-Salah (3 Pernyataan)</p>
+          <div id="tf-editor-rows" class="space-y-2.5"></div>
+        </div>
+
+        <div>
+          <label for="q-edit-pembahasan" class="block text-xs font-extrabold text-slate-700 mb-1.5">
+            Pembahasan Singkat
+          </label>
+          <textarea
+            id="q-edit-pembahasan"
+            rows="2"
+            placeholder="Penjelasan mengapa jawaban tersebut tepat..."
+            class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-indigo-500 outline-none text-sm"
+          ></textarea>
+        </div>
+
+        <p id="q-editor-error" class="hidden text-xs sm:text-sm font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-3"></p>
+
+        <div class="flex justify-end gap-3 pt-3 border-t border-slate-100">
+          <button
+            type="button"
+            id="btn-cancel-q-editor"
+            class="py-3 px-5 rounded-2xl border-2 border-slate-200 hover:bg-slate-50 font-bold text-sm text-slate-700 cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            type="submit"
+            class="py-3 px-6 rounded-2xl bg-indigo-600 hover:bg-indigo-700 font-bold text-sm text-white shadow-md shadow-indigo-500/20 cursor-pointer"
+          >
+            Simpan Soal
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: KONFIRMASI AKSI (HAPUS / RESET) ==================== -->
+  <div id="modal-confirm-action" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 animate-pop-in space-y-4 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 text-2xl flex items-center justify-center mx-auto">
+        ⚠️
+      </div>
+      <h3 id="confirm-action-title" class="font-display text-lg font-bold text-slate-900">Konfirmasi</h3>
+      <p id="confirm-action-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button
+          type="button"
+          id="btn-confirm-action-cancel"
+          class="py-3 px-4 rounded-2xl border-2 border-slate-200 hover:bg-slate-50 font-bold text-sm text-slate-700 cursor-pointer"
+        >
+          Batal
+        </button>
+        <button
+          type="button"
+          id="btn-confirm-action-ok"
+          class="py-3 px-4 rounded-2xl bg-rose-600 hover:bg-rose-700 font-bold text-sm text-white cursor-pointer"
+        >
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFIKASI ==================== -->
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2.5 animate-pop-in">
+    <span id="toast-emoji">✨</span>
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ==================== SCRIPT APLIKASI ==================== -->
+  <script>
+    /**
+     * CBT SD Pintar - Kelas 5 (75 Soal Stimulus: 3 Mapel x 25 Soal)
+     * Struktur per Mapel (25 soal):
+     * - 15 soal Pilihan Ganda (type: 'PG') -> options: { A, B, C, D }, answer: 'A'|'B'|'C'|'D'
+     * - 5 soal Menjodohkan (type: 'MATCHING') -> pairs: [{ id, left, right }], extraChoices: []
+     * - 5 soal Benar-Salah (type: 'TF') -> statements: [{ id, text, answer: true|false }]
+     *
+     * Penilaian proporsional per butir soal:
+     * - PG & TF: bernilai penuh (1 poin) jika tepat, 0 jika salah/kosong.
+     * - Menjodohkan: bernilai pecahan sesuai proporsi pasangan yang dijodohkan dengan tepat (misal 2 dari 3 pasangan benar = 2/3 poin),
+     *   sehingga setiap soal dari 25 soal memiliki bobot yang adil dan total nilai 0-100.
+     */
+
+    const STORAGE_KEY_Q5 = 'cbt_sd_pintar_kelas5_bank_v1';
+
+    // ==================== BANK SOAL BAWAAN (75 SOAL: 25 IPAS, 25 B.INDO, 25 MAT) ====================
+    const DEFAULT_BANK_75 = [
+      // =========================================================================
+      // 1. IPAS (25 SOAL: 15 PG, 5 MENJODOHKAN, 5 BENAR-SALAH)
+      // =========================================================================
+      // --- IPAS PG (1 - 15) ---
+      {
+        id: 'ipas-pg-01',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Di kebun sekolah Kelas 5 tumbuh mangga, rumput liar, belalang, katak, dan ular sawah. Suatu siang, petani menyemprotkan obat pembasmi serangga secara berlebihan sehingga populasi belalang turun drastis.',
+        prompt: 'Dampak paling mungkin terjadi pada ekosistem kebun tersebut akibat turunnya populasi belalang adalah ....',
+        options: {
+          A: 'Populasi katak pemakan belalang cenderung berkurang',
+          B: 'Rumput liar akan cepat habis dimakan ular',
+          C: 'Mangga berhenti berbuah karena tidak ada katak',
+          D: 'Populasi ular meningkat pesat dalam semalam'
+        },
+        answer: 'A',
+        pembahasan: 'Belalang merupakan sumber makanan bagi katak. Jika belalang berkurang drastis, katak kesulitan memperoleh makanan sehingga populasinya ikut terancam menurun.'
+      },
+      {
+        id: 'ipas-pg-02',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Raka mengamati sepotong es batu yang diletakkan di atas piring di ruang kelas. Setelah 20 menit, es batu berubah menjadi air dan piring di sekitarnya tampak basah.',
+        prompt: 'Peristiwa perubahan wujud zat yang dialami es batu pada cerita tersebut adalah ....',
+        options: {
+          A: 'Menguap karena menyerap kalor dari udara',
+          B: 'Mencair karena menerima kalor dari lingkungan',
+          C: 'Membeku karena melepaskan kalor ke piring',
+          D: 'Mengembun karena suhu ruangan sangat dingin'
+        },
+        answer: 'B',
+        pembahasan: 'Es batu (zat padat) berubah menjadi air (zat cair) karena menerima energi panas (kalor) dari udara dan piring di sekitarnya. Proses ini disebut mencair.'
+      },
+      {
+        id: 'ipas-pg-03',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Dina mendorong meja belajarnya ke arah depan. Meja tersebut bergeser sejauh 1 meter, namun ketika Dina melepas dorongannya, meja berhenti karena adanya gesekan antara kaki meja dan lantai keramik.',
+        prompt: 'Berdasarkan peristiwa tersebut, gaya gesek berperan untuk ....',
+        options: {
+          A: 'Membuat meja melayang di atas lantai',
+          B: 'Menghambat gerak meja sehingga akhirnya berhenti',
+          C: 'Mengubah bentuk kaki meja menjadi bulat',
+          D: 'Menambah kecepatan meja setelah dilepas'
+        },
+        answer: 'B',
+        pembahasan: 'Gaya gesek muncul pada dua permukaan yang bersentuhan dan arahnya berlawanan dengan arah gerak benda sehingga memperlambat atau menghentikan gerak.'
+      },
+      {
+        id: 'ipas-pg-04',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Sebuah desa pesisir memanfaatkan tiupan angin laut yang kencang setiap siang hari untuk memutar kincir angin modern dan menghasilkan listrik bagi lampu jalan serta rumah warga.',
+        prompt: 'Perubahan bentuk energi yang terjadi pada pembangkit listrik tenaga angin tersebut adalah ....',
+        options: {
+          A: 'Energi listrik menjadi energi gerak',
+          B: 'Energi kimia menjadi energi cahaya',
+          C: 'Energi gerak menjadi energi listrik',
+          D: 'Energi bunyi menjadi energi panas'
+        },
+        answer: 'C',
+        pembahasan: 'Angin yang bergerak memutar baling-baling/turbin (energi gerak) lalu generator mengubahnya menjadi energi listrik.'
+      },
+      {
+        id: 'ipas-pg-05',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Ayah memasang panel surya di atap rumah. Pada siang hari yang cerah, energi matahari diserap panel surya dan dialirkan ke baterai penyimpanan.',
+        prompt: 'Keunggulan utama penggunaan energi surya seperti pada cerita tersebut adalah ....',
+        options: {
+          A: 'Dapat habis selamanya setelah dipakai sekali',
+          B: 'Menghasilkan asap hitam yang pekat',
+          C: 'Bersifat terbarukan dan ramah lingkungan',
+          D: 'Hanya dapat bekerja pada malam hari'
+        },
+        answer: 'C',
+        pembahasan: 'Energi matahari termasuk sumber energi terbarukan yang melimpah dan tidak menghasilkan polusi udara saat dimanfaatkan.'
+      },
+      {
+        id: 'ipas-pg-06',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Banyu sering merasa cepat lelah dan pusing saat membaca buku di ruangan yang gelap serta kurang ventilasi udara. Setelah membuka jendela dan menyalakan lampu belajar yang cukup terang, matanya terasa lebih nyaman.',
+        prompt: 'Hubungan cahaya dan kesehatan mata berdasarkan pengalaman Banyu adalah ....',
+        options: {
+          A: 'Membaca di tempat gelap membuat mata bekerja lebih keras sehingga mudah lelah',
+          B: 'Cahaya terang menghalangi mata melihat huruf di buku',
+          C: 'Ventilasi udara berfungsi menggantikan cahaya matahari',
+          D: 'Mata tidak membutuhkan cahaya saat membaca jarak dekat'
+        },
+        answer: 'A',
+        pembahasan: 'Pencahayaan yang kurang saat membaca memaksa otot mata bekerja ekstra untuk memfokuskan objek sehingga cepat lelah dan pusing.'
+      },
+      {
+        id: 'ipas-pg-07',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Di sebuah hutan lindung terdapat pohon damar, rusa, harimau sumatera, dan jamur pengurai. Jamur tumbuh pada batang kayu yang sudah tumbang.',
+        prompt: 'Peran jamur pengurai dalam ekosistem hutan tersebut adalah ....',
+        options: {
+          A: 'Membuat makanan sendiri menggunakan cahaya matahari',
+          B: 'Memburu rusa untuk menjaga keseimbangan',
+          C: 'Menguraikan sisa makhluk hidup menjadi zat hara bagi tanah',
+          D: 'Menghalangi tumbuhnya pohon baru di hutan'
+        },
+        answer: 'C',
+        pembahasan: 'Pengurai (dekomposer) memecah bahan organik dari makhluk hidup yang mati menjadi zat hara yang menyuburkan tanah.'
+      },
+      {
+        id: 'ipas-pg-08',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Ketika Lani mengetuk garpu tala dan memasukkannya ke dalam gelas berisi air, tampak riak gelombang pada permukaan air dan terdengar bunyi dengung.',
+        prompt: 'Percobaan Lani membuktikan bahwa bunyi dihasilkan oleh ....',
+        options: {
+          A: 'Cahaya yang dipantulkan air',
+          B: 'Getaran benda',
+          C: 'Udara yang membeku',
+          D: 'Magnet di dasar gelas'
+        },
+        answer: 'B',
+        pembahasan: 'Bunyi berasal dari benda yang bergetar. Getaran garpu tala merambat ke air sehingga menimbulkan riak sekaligus menghasilkan bunyi.'
+      },
+      {
+        id: 'ipas-pg-09',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Warga Kelurahan Sukamaju menanam bakau di sepanjang pantai dan membuat biopori di halaman rumah sebelum musim hujan tiba.',
+        prompt: 'Manfaat kegiatan yang dilakukan warga tersebut bagi lingkungan adalah ....',
+        options: {
+          A: 'Mempercepat terjadinya abrasi pantai dan banjir',
+          B: 'Menahan erosi/abrasi pantai serta membantu resapan air hujan',
+          C: 'Mengurangi daerah hijau di pemukiman',
+          D: 'Menyumbat aliran sungai saat hujan turun'
+        },
+        answer: 'B',
+        pembahasan: 'Akar bakau memperkuat tanah pesisir dari hantaman gelombang, sedangkan lubang biopori meningkatkan penyerapan air ke dalam tanah.'
+      },
+      {
+        id: 'ipas-pg-10',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Sari menuangkan air panas ke dalam gelas kaca tebal, lalu menutup bagian atasnya dengan piring kecil. Beberapa saat kemudian, muncul titik-titik air di bagian bawah piring.',
+        prompt: 'Proses yang menyebabkan munculnya titik-titik air pada bagian bawah piring disebut ....',
+        options: {
+          A: 'Mengembun (uap air berubah menjadi titik air)',
+          B: 'Menyublim (padat berubah menjadi gas)',
+          C: 'Membeku (cair berubah menjadi padat)',
+          D: 'Mencair (padat berubah menjadi cair)'
+        },
+        answer: 'A',
+        pembahasan: 'Uap air panas yang naik menyentuh permukaan piring yang lebih dingin sehingga melepaskan kalor dan mengembun menjadi titik-titik air.'
+      },
+      {
+        id: 'ipas-pg-11',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Seorang siswa menarik ketapel ke belakang sebelum melontarkan kerikil kecil ke arah kaleng kosong.',
+        prompt: 'Gaya yang bekerja saat karet ketapel ditarik hingga meregang adalah ....',
+        options: {
+          A: 'Gaya magnet',
+          B: 'Gaya gravitasi bumi',
+          C: 'Gaya pegas',
+          D: 'Gaya gesek udara'
+        },
+        answer: 'C',
+        pembahasan: 'Karet ketapel yang diregangkan memiliki gaya pegas yang mendorong kerikil meluncur ketika dilepaskan.'
+      },
+      {
+        id: 'ipas-pg-12',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Di daerah pegunungan yang subur, masyarakat menanam sayuran dan teh secara bertingkat mengikuti kontur lereng bukit (terasering).',
+        prompt: 'Tujuan utama pembuatan terasering di lereng bukit adalah ....',
+        options: {
+          A: 'Mencegah longsor dan mengikis lapisan tanah subur akibat aliran air hujan',
+          B: 'Membuat jalan raya menjadi lurus dan curam',
+          C: 'Mengeringkan seluruh mata air di pegunungan',
+          D: 'Menghilangkan tumbuhan penutup tanah'
+        },
+        answer: 'A',
+        pembahasan: 'Terasering memperlambat aliran air di lereng miring sehingga tanah tidak mudah terkikis dan risiko longsor dapat ditekan.'
+      },
+      {
+        id: 'ipas-pg-13',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Rantai makanan di sawah: Padi -> Tikus -> Ular -> Elang.',
+        prompt: 'Jika elang banyak diburu manusia sehingga jumlahnya menurun drastis, akibatnya adalah ....',
+        options: {
+          A: 'Populasi ular cenderung meningkat karena pemangsanya berkurang',
+          B: 'Padi menjadi kebal terhadap hama',
+          C: 'Tikus punah karena tidak ada ular',
+          D: 'Sawah tidak lagi memerlukan air'
+        },
+        answer: 'A',
+        pembahasan: 'Elang memangsa ular. Berkurangnya elang membuat tekanan pemangsaan terhadap ular menurun sehingga populasi ular berpotensi naik.'
+      },
+      {
+        id: 'ipas-pg-14',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Ibu menggunakan sarung tangan kain tebal saat mengangkat panci panas dari kompor, sedangkan gagang panci tersebut terbuat dari plastik tahan panas.',
+        prompt: 'Bahan sarung tangan kain dan gagang plastik berfungsi sebagai ....',
+        options: {
+          A: 'Konduktor panas yang menghantarkan panas ke tangan',
+          B: 'Isolator panas yang menghambat perpindahan panas ke tangan',
+          C: 'Sumber panas utama di dapur',
+          D: 'Pendingin ruangan otomatis'
+        },
+        answer: 'B',
+        pembahasan: 'Kain tebal dan plastik keras merupakan isolator panas sehingga melindungi tangan agar tidak kepanasan.'
+      },
+      {
+        id: 'ipas-pg-15',
+        mapel: 'IPAS',
+        type: 'PG',
+        stimulus: 'Kota Mandiri memiliki pasar tradisional, bengkel sepeda, pabrik tahu rumahan, dan bank sampah warga yang saling terhubung.',
+        prompt: 'Kegiatan ekonomi di Kota Mandiri menunjukkan bahwa ....',
+        options: {
+          A: 'Setiap warga hanya bisa memenuhi kebutuhan tanpa bekerja sama',
+          B: 'Berbagai jenis usaha saling melengkapi untuk memenuhi kebutuhan masyarakat',
+          C: 'Pasar tradisional tidak lagi dibutuhkan oleh warga',
+          D: 'Semua barang harus diimpor dari luar negeri'
+        },
+        answer: 'B',
+        pembahasan: 'Dalam kehidupan sosial ekonomi, produsen, jasa, dan perdagangan saling terkait untuk memenuhi kebutuhan sehari-hari warga.'
+      },
+
+      // --- IPAS MENJODOHKAN (16 - 20) ---
+      {
+        id: 'ipas-m-16',
+        mapel: 'IPAS',
+        type: 'MATCHING',
+        stimulus: 'Dalam percobaan IPA di kelas 5, siswa mengamati tiga peristiwa berbeda: (1) air mendidih menjadi uap, (2) plastisin ditekan menjadi pipih, dan (3) kapur barus di lemari mengecil perlahan.',
+        prompt: 'Jodohkan setiap peristiwa berikut dengan perubahan wujud atau pengaruh gaya yang paling tepat!',
+        pairs: [
+          { id: 'p1', left: 'Air mendidih menjadi uap di panci', right: 'Menguap' },
+          { id: 'p2', left: 'Plastisin ditekan jari hingga berubah bentuk', right: 'Gaya mengubah bentuk benda' },
+          { id: 'p3', left: 'Kapur barus mengecil di udara terbuka', right: 'Menyublim' }
+        ],
+        extraChoices: ['Membeku'],
+        pembahasan: 'Air menjadi uap disebut menguap, plastisin berubah bentuk karena gaya tekan, dan kapur barus menjadi gas di udara disebut menyublim.'
+      },
+      {
+        id: 'ipas-m-17',
+        mapel: 'IPAS',
+        type: 'MATCHING',
+        stimulus: 'Ekosistem hutan dan sawah memiliki komponen biotik dengan peran berbeda: tumbuhan hijau, hewan pemakan tumbuhan, dan hewan pemakan daging.',
+        prompt: 'Jodohkan peran komponen ekosistem berikut dengan contoh makhluk hidupnya!',
+        pairs: [
+          { id: 'p1', left: 'Produsen penghasil makanan', right: 'Padi dan rumput' },
+          { id: 'p2', left: 'Konsumen pemakan tumbuhan (herbivor)', right: 'Belalang dan rusa' },
+          { id: 'p3', left: 'Konsumen pemakan daging (karnivor)', right: 'Elang dan harimau' }
+        ],
+        extraChoices: ['Batu dan sinar matahari'],
+        pembahasan: 'Produsen menghasilkan makanan sendiri (padi/rumput), herbivor memakan tumbuhan (belalang/rusa), dan karnivor memakan hewan lain (elang/harimau).'
+      },
+      {
+        id: 'ipas-m-18',
+        mapel: 'IPAS',
+        type: 'MATCHING',
+        stimulus: 'Di rumah, peralatan elektronik mengubah satu bentuk energi menjadi bentuk energi lain agar bermanfaat bagi penghuni rumah.',
+        prompt: 'Jodohkan alat rumah tangga berikut dengan perubahan energi utamanya!',
+        pairs: [
+          { id: 'p1', left: 'Setrika listrik', right: 'Energi listrik menjadi energi panas' },
+          { id: 'p2', left: 'Kipas angin', right: 'Energi listrik menjadi energi gerak' },
+          { id: 'p3', left: 'Senter baterai', right: 'Energi kimia menjadi energi cahaya' }
+        ],
+        extraChoices: ['Energi cahaya menjadi energi bunyi'],
+        pembahasan: 'Setrika menghasilkan panas, kipas angin menggerakkan baling-baling, dan baterai senter menyimpan energi kimia menjadi cahaya.'
+      },
+      {
+        id: 'ipas-m-19',
+        mapel: 'IPAS',
+        type: 'MATCHING',
+        stimulus: 'Sifat cahaya dapat diamati melalui percobaan sederhana menggunakan cermin, kaca bening, dan air dalam gelas.',
+        prompt: 'Jodohkan gejala cahaya berikut dengan contoh peristiwa yang sesuai!',
+        pairs: [
+          { id: 'p1', left: 'Cahaya dipantulkan', right: 'Bayangan wajah terlihat di cermin datar' },
+          { id: 'p2', left: 'Cahaya menembus benda bening', right: 'Sinar matahari masuk melalui kaca jendela' },
+          { id: 'p3', left: 'Cahaya dibiaskan', right: 'Pensil tampak bengkok di dalam gelas berisi air' }
+        ],
+        extraChoices: ['Bunyi memantul menjadi gema'],
+        pembahasan: 'Cermin memantulkan cahaya, kaca bening meneruskan cahaya, dan perbedaan medium udara-air membiaskan cahaya sehingga pensil tampak bengkok.'
+      },
+      {
+        id: 'ipas-m-20',
+        mapel: 'IPAS',
+        type: 'MATCHING',
+        stimulus: 'Indonesia memiliki beragam bentang alam dan kegiatan ekonomi penduduk yang menyesuaikan kondisi geografis wilayahnya.',
+        prompt: 'Jodohkan kenampakan alam berikut dengan mata pencaharian yang umum dilakukan!',
+        pairs: [
+          { id: 'p1', left: 'Wilayah pantai', right: 'Nelayan dan petani garam' },
+          { id: 'p2', left: 'Dataran tinggi / pegunungan', right: 'Pekebun teh dan sayur' },
+          { id: 'p3', left: 'Dataran rendah subur', right: 'Petani padi sawah' }
+        ],
+        extraChoices: ['Penambang batu bara di lautan dalam'],
+        pembahasan: 'Pantai mendukung perikanan dan tambak garam, dataran tinggi cocok untuk perkebunan teh/sayur, dan dataran rendah subur cocok untuk persawahan.'
+      },
+
+      // --- IPAS BENAR-SALAH (21 - 25) ---
+      {
+        id: 'ipas-tf-21',
+        mapel: 'IPAS',
+        type: 'TF',
+        stimulus: 'Saat pelajaran IPA, guru menunjukkan magnet batang dan beberapa benda: paku besi, penjepit kertas, penggaris plastik, dan sendok kayu.',
+        prompt: 'Tentukan apakah pernyataan berikut Benar atau Salah berdasarkan sifat magnet!',
+        statements: [
+          { id: 's1', text: 'Paku besi dapat ditarik kuat oleh magnet.', answer: true },
+          { id: 's2', text: 'Penggaris plastik ditarik oleh magnet sama kuatnya seperti besi.', answer: false },
+          { id: 's3', text: 'Kutub magnet yang senama (utara dengan utara) akan saling tolak-menolak.', answer: true }
+        ],
+        pembahasan: 'Besi termasuk benda magnetis, plastik bukan benda magnetis, dan kutub senama saling tolak-menolak sedangkan kutub berbeda saling tarik-menarik.'
+      },
+      {
+        id: 'ipas-tf-22',
+        mapel: 'IPAS',
+        type: 'TF',
+        stimulus: 'Siklus air membantu ketersediaan air bersih di Bumi melalui penguapan, pembentukan awan, dan turunnya hujan.',
+        prompt: 'Nilai kebenaran pernyataan tentang siklus air berikut!',
+        statements: [
+          { id: 's1', text: 'Panas matahari membantu proses penguapan air dari laut dan sungai.', answer: true },
+          { id: 's2', text: 'Hujan membuat seluruh air di Bumi hilang selamanya.', answer: false },
+          { id: 's3', text: 'Menjaga pohon di daerah resapan membantu cadangan air tanah.', answer: true }
+        ],
+        pembahasan: 'Siklus air berlangsung terus-menerus; air hujan kembali ke daratan/laut dan sebagian meresap ke tanah bila tutupan vegetasi terjaga.'
+      },
+      {
+        id: 'ipas-tf-23',
+        mapel: 'IPAS',
+        type: 'TF',
+        stimulus: 'Di sekolah, siswa melakukan piket kelas, memilah sampah organik dan anorganik, serta mematikan lampu saat keluar ruangan.',
+        prompt: 'Tentukan Benar atau Salah untuk pernyataan kebiasaan peduli lingkungan berikut!',
+        statements: [
+          { id: 's1', text: 'Mematikan lampu yang tidak dipakai membantu menghemat energi listrik.', answer: true },
+          { id: 's2', text: 'Membuang sampah plastik ke selokan membuat air hujan mengalir lancar.', answer: false },
+          { id: 's3', text: 'Memilah sampah memudahkan proses daur ulang dan pengelolaan sampah.', answer: true }
+        ],
+        pembahasan: 'Menghemat listrik dan memilah sampah adalah sikap bijak, sedangkan membuang plastik ke selokan memicu penyumbatan dan banjir.'
+      },
+      {
+        id: 'ipas-tf-24',
+        mapel: 'IPAS',
+        type: 'TF',
+        stimulus: 'Pada rantai makanan di kebun: Sawi -> Ulat -> Burung Pipit -> Ular.',
+        prompt: 'Tentukan Benar atau Salah berdasarkan rantai makanan di atas!',
+        statements: [
+          { id: 's1', text: 'Sawi berperan sebagai produsen karena dapat membuat makanan sendiri.', answer: true },
+          { id: 's2', text: 'Ulat berperan sebagai konsumen tingkat I.', answer: true },
+          { id: 's3', text: 'Jika burung pipit punah, sawi akan langsung habis dimakan ular.', answer: false }
+        ],
+        pembahasan: 'Sawi adalah produsen, ulat memakan sawi (konsumen I), sedangkan ular memakan burung pipit (bukan pemakan sawi).'
+      },
+      {
+        id: 'ipas-tf-25',
+        mapel: 'IPAS',
+        type: 'TF',
+        stimulus: 'Gaya dapat memengaruhi gerak benda, seperti membuat benda diam menjadi bergerak atau menghentikan benda yang bergerak.',
+        prompt: 'Tentukan Benar atau Salah untuk pernyataan tentang gaya berikut!',
+        statements: [
+          { id: 's1', text: 'Menendang bola yang diam merupakan contoh gaya membuat benda bergerak.', answer: true },
+          { id: 's2', text: 'Mengerem sepeda yang sedang melaju mengurangi kecepatannya.', answer: true },
+          { id: 's3', text: 'Gaya hanya terjadi jika benda melayang di udara.', answer: false }
+        ],
+        pembahasan: 'Gaya bekerja pada benda baik di darat, air, maupun udara—misalnya saat menendang bola atau mengerem sepeda.'
+      },
+
+      // =========================================================================
+      // 2. BAHASA INDONESIA (25 SOAL: 15 PG, 5 MENJODOHKAN, 5 BENAR-SALAH)
+      // =========================================================================
+      // --- BAHASA INDONESIA PG (26 - 40) ---
+      {
+        id: 'bind-pg-01',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Setiap hari Minggu pagi, warga RT 04 bergotong royong membersihkan selokan dan menanam pohon peneduh di taman. Anak-anak ikut mengumpulkan sampah daun kering ke dalam karung. Lingkungan pun menjadi bersih, asri, dan bebas genangan air.',
+        prompt: 'Ide pokok paragraf tersebut adalah ....',
+        options: {
+          A: 'Anak-anak mengumpulkan daun kering ke dalam karung',
+          B: 'Gotong royong warga menjaga kebersihan dan keasrian lingkungan',
+          C: 'Tanaman peneduh di taman tumbuh subur pada musim kemarau',
+          D: 'Warga RT 04 berkumpul setiap hari Minggu sore'
+        },
+        answer: 'B',
+        pembahasan: 'Seluruh kalimat dalam paragraf menjelaskan kegiatan gotong royong warga menciptakan lingkungan yang bersih dan asri.'
+      },
+      {
+        id: 'bind-pg-02',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Kalimat tidak lengkap: "Rina dan teman-temannya di perpustakaan sekolah sejak pukul delapan pagi."',
+        prompt: 'Agar menjadi kalimat efektif yang lengkap, bagian yang perlu ditambahkan pada kalimat tersebut adalah ....',
+        options: {
+          A: 'Keterangan waktu yang lebih panjang',
+          B: 'Predikat (kata kerja), misalnya "sedang membaca buku"',
+          C: 'Tanda seru di akhir kalimat',
+          D: 'Nama kota tempat tinggal Rina'
+        },
+        answer: 'B',
+        pembahasan: 'Kalimat tersebut sudah memiliki subjek (Rina dan teman-temannya) dan keterangan, tetapi belum memiliki predikat (aktivitas yang dilakukan).'
+      },
+      {
+        id: 'bind-pg-03',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Pengumuman Perpustakaan SD Nusantara:\n"Diberitahukan kepada seluruh siswa kelas 5 agar mengembalikan buku pinjaman paling lambat hari Jumat, 15 Mei 2026. Buku yang hilang atau rusak harap segera dilaporkan kepada petugas."',
+        prompt: 'Informasi penting yang terdapat dalam pengumuman tersebut adalah ....',
+        options: {
+          A: 'Perpustakaan tutup selama satu bulan penuh',
+          B: 'Batas waktu pengembalian buku pinjaman bagi siswa kelas 5',
+          C: 'Siswa kelas 5 dilarang masuk ke perpustakaan',
+          D: 'Harga buku baru di koperasi sekolah'
+        },
+        answer: 'B',
+        pembahasan: 'Pengumuman menekankan batas waktu pengembalian buku pinjaman siswa kelas 5 serta pelaporan jika buku rusak atau hilang.'
+      },
+      {
+        id: 'bind-pg-04',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Sandi anak yang gemar membaca. Meskipun jarak rumahnya cukup jauh, ia selalu berangkat lebih awal agar tidak terlambat tiba di sekolah.',
+        prompt: 'Sifat tokoh Sandi yang digambarkan pada teks tersebut adalah ....',
+        options: {
+          A: 'Disiplin dan rajin',
+          B: 'Pemalu dan mudah menyerah',
+          C: 'Ceroboh dan pelupa',
+          D: 'Sombong dan pelit'
+        },
+        answer: 'A',
+        pembahasan: 'Gemar membaca menunjukkan rajin, sedangkan berangkat lebih awal agar tidak terlambat menunjukkan sikap disiplin.'
+      },
+      {
+        id: 'bind-pg-05',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Kalimat 1: "Ayah menyiram tanaman di halaman."\nKalimat 2: "Ayah mencuci motor di depan rumah."',
+        prompt: 'Kata hubung (konjungsi) yang tepat untuk menggabungkan kedua kalimat tersebut menjadi satu kalimat majemuk setara adalah ....',
+        options: {
+          A: 'tetapi',
+          B: 'serta (atau dan)',
+          C: 'karena',
+          D: 'sebelum'
+        },
+        answer: 'B',
+        pembahasan: 'Kedua kalimat menyatakan dua kegiatan yang dilakukan bersamaan/sejalan, sehingga dihubungkan dengan kata "serta" atau "dan".'
+      },
+      {
+        id: 'bind-pg-06',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Di pasar tradisional, Bu Ratna menawar harga sayuran dengan ramah. Pedagang pun melayani dengan senyum dan memberikan bonus seikat daun kemangi.',
+        prompt: 'Makna kata "ramah" pada teks tersebut adalah ....',
+        options: {
+          A: 'Murah dan mudah didapat',
+          B: 'Baik hati, manis tutur kata, dan bersahabat',
+          C: 'Cepat marah ketika ditawar',
+          D: 'Berbicara dengan suara sangat keras'
+        },
+        answer: 'B',
+        pembahasan: 'Dalam konteks interaksi sehari-hari, ramah berarti bersikap sopan, bersahabat, dan menyenangkan.'
+      },
+      {
+        id: 'bind-pg-07',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Kalimat rumpang: "Hujan turun sangat deras sejak siang hari, ... jalan menuju desa tergenang air."',
+        prompt: 'Kata hubung yang tepat untuk melengkapi kalimat tersebut adalah ....',
+        options: {
+          A: 'sehingga',
+          B: 'padahal',
+          C: 'meskipun',
+          D: 'atau'
+        },
+        answer: 'A',
+        pembahasan: 'Tergenang air merupakan akibat dari hujan deras, sehingga kata hubung yang tepat adalah "sehingga".'
+      },
+      {
+        id: 'bind-pg-08',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Penulisan tempat dan tanggal surat yang sering ditemui:\n"Bandung, 10 November 2026"',
+        prompt: 'Aturan penulisan yang tepat pada bagian tersebut adalah ....',
+        options: {
+          A: 'Nama kota diawali huruf kapital dan diikuti tanda koma sebelum tanggal',
+          B: 'Nama bulan ditulis seluruhnya dengan huruf kecil',
+          C: 'Setelah angka tahun wajib diberi tanda tanya',
+          D: 'Nama kota ditulis setelah tahun'
+        },
+        answer: 'A',
+        pembahasan: 'Penulisan tempat dan tanggal yang baku diawali huruf kapital pada nama tempat, diikuti koma, lalu tanggal, bulan (kapital di awal), dan tahun.'
+      },
+      {
+        id: 'bind-pg-09',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Teks wawancara singkat:\nPewawancara: "Bagaimana cara kakak merawat tanaman cabai di pot agar berbuah lebat?"\nNarasumber: "Saya menyiramnya pagi dan sore secukupnya, memberi pupuk kompos, serta memastikan terkena sinar matahari."',
+        prompt: 'Topik wawancara tersebut adalah ....',
+        options: {
+          A: 'Cara menjual cabai di pasar induk',
+          B: 'Cara merawat tanaman cabai dalam pot agar berbuah lebat',
+          C: 'Sejarah penemuan tanaman cabai',
+          D: 'Resep membuat sambal terasi'
+        },
+        answer: 'B',
+        pembahasan: 'Pertanyaan dan jawaban narasumber berfokus pada langkah perawatan tanaman cabai di pot supaya berbuah lebat.'
+      },
+      {
+        id: 'bind-pg-10',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Kalimat: "Adik menangis tersedu-sedu karena mainan kesayangannya patah."',
+        prompt: 'Makna ungkapan/kata "menangis tersedu-sedu" dalam kalimat tersebut adalah ....',
+        options: {
+          A: 'Menangis tersendat-sendat karena sedih',
+          B: 'Tertawa terbahak-bahak',
+          C: 'Berlari sangat kencang',
+          D: 'Tidur dengan nyenyak'
+        },
+        answer: 'A',
+        pembahasan: 'Tersedu-sedu menggambarkan tangisan yang terputus-putus/tersendat akibat rasa sedih.'
+      },
+      {
+        id: 'bind-pg-11',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Dalam sebuah cerita rakyat, seekor kancil cerdik berhasil menyeberangi sungai besar dengan meminta bantuan para buaya berbaris rapi.',
+        prompt: 'Watak tokoh kancil pada kutipan cerita tersebut adalah ....',
+        options: {
+          A: 'Cerdik dan penuh akal',
+          B: 'Pemalas dan penakut',
+          C: 'Cengeng dan mudah putus asa',
+          D: 'Kasar kepada semua hewan'
+        },
+        answer: 'A',
+        pembahasan: 'Teks secara eksplisit menyebut kancil cerdik yang mampu menemukan siasat untuk menyeberangi sungai.'
+      },
+      {
+        id: 'bind-pg-12',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Kalimat: "Ibu membeli beras, gula, minyak goreng, dan telur di warung."',
+        prompt: 'Fungsi tanda koma (,) pada kalimat tersebut adalah ....',
+        options: {
+          A: 'Memisahkan unsur-unsur dalam suatu perincian',
+          B: 'Menunjukkan kalimat perintah',
+          C: 'Mengakhiri kalimat tanya',
+          D: 'Menggantikan huruf kapital'
+        },
+        answer: 'A',
+        pembahasan: 'Tanda koma dipakai untuk memisahkan kata-kata dalam perincian yang terdiri dari lebih dari dua unsur.'
+      },
+      {
+        id: 'bind-pg-13',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Poster layanan masyarakat:\n"Buanglah Sampah pada Tempatnya! Lingkungan Bersih, Hidup Jadi Sehat."',
+        prompt: 'Kalimat utama pada poster tersebut berupa ....',
+        options: {
+          A: 'Kalimat tanya',
+          B: 'Kalimat perintah / ajakan',
+          C: 'Kalimat berita masa lalu',
+          D: 'Kalimat seruan terkejut'
+        },
+        answer: 'B',
+        pembahasan: '"Buanglah sampah pada tempatnya" merupakan kalimat perintah/imbauan untuk mengajak orang bertindak.'
+      },
+      {
+        id: 'bind-pg-14',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Antonim (lawan kata) sering digunakan untuk membandingkan dua hal yang bertentangan, seperti "tinggi" dan "rendah".',
+        prompt: 'Lawan kata (antonim) dari kata "hemat" adalah ....',
+        options: {
+          A: 'Cermat',
+          B: 'Boros',
+          C: 'Irit',
+          D: 'Sederhana'
+        },
+        answer: 'B',
+        pembahasan: 'Hemat berarti berhati-hati dalam menggunakan uang atau barang, sedangkan lawannya adalah boros.'
+      },
+      {
+        id: 'bind-pg-15',
+        mapel: 'Bahasa Indonesia',
+        type: 'PG',
+        stimulus: 'Bima menuliskan laporan kunjungan ke museum: "Kami tiba di museum pukul 09.00 WIB. Pemandu menjelaskan koleksi pakaian adat dari berbagai daerah dengan ramah."',
+        prompt: 'Jenis teks dari kutipan tersebut adalah ....',
+        options: {
+          A: 'Laporan hasil kunjungan / pengamatan',
+          B: 'Resep membuat makanan',
+          C: 'Puisi lama pantun',
+          D: 'Surat undangan ulang tahun'
+        },
+        answer: 'A',
+        pembahasan: 'Teks memuat catatan waktu kunjungan dan informasi yang diamati/didengar selama berada di museum.'
+      },
+
+      // --- BAHASA INDONESIA MENJODOHKAN (41 - 45) ---
+      {
+        id: 'bind-m-41',
+        mapel: 'Bahasa Indonesia',
+        type: 'MATCHING',
+        stimulus: 'Dalam pembelajaran Bahasa Indonesia, siswa mempelajari berbagai istilah kebahasaan dan jenis teks.',
+        prompt: 'Jodohkan istilah berikut dengan pengertiannya yang tepat!',
+        pairs: [
+          { id: 'p1', left: 'Sinonim', right: 'Kata yang memiliki makna sama atau mirip' },
+          { id: 'p2', left: 'Antonim', right: 'Kata yang maknanya berlawanan' },
+          { id: 'p3', left: 'Ide pokok', right: 'Gagasan utama yang menjadi dasar paragraf' }
+        ],
+        extraChoices: ['Judul buku di bagian sampul belakang'],
+        pembahasan: 'Sinonim = persamaan makna, antonim = lawan makna, dan ide pokok = gagasan utama pembentuk paragraf.'
+      },
+      {
+        id: 'bind-m-42',
+        mapel: 'Bahasa Indonesia',
+        type: 'MATCHING',
+        stimulus: 'Tanda baca membantu pembaca memahami jeda, intonasi, dan maksud kalimat dalam tulisan.',
+        prompt: 'Jodohkan tanda baca berikut dengan fungsi penggunaannya!',
+        pairs: [
+          { id: 'p1', left: 'Tanda titik (.)', right: 'Mengakhiri kalimat berita' },
+          { id: 'p2', left: 'Tanda tanya (?)', right: 'Mengakhiri kalimat tanya' },
+          { id: 'p3', left: 'Tanda seru (!)', right: 'Mengakhiri kalimat perintah atau seruan' }
+        ],
+        extraChoices: ['Memisahkan jam dan menit pada angka'],
+        pembahasan: 'Kalimat berita diakhiri titik, kalimat tanya diakhiri tanda tanya, dan kalimat perintah/seruan diakhiri tanda seru.'
+      },
+      {
+        id: 'bind-m-43',
+        mapel: 'Bahasa Indonesia',
+        type: 'MATCHING',
+        stimulus: 'Perhatikan kalimat-kalimat berikut yang menunjukkan hubungan antarkata.',
+        prompt: 'Jodohkan pasangan kata berikut sesuai hubungannya!',
+        pairs: [
+          { id: 'p1', left: 'Pandai >< Bodoh', right: 'Antonim' },
+          { id: 'p2', left: 'Cepat = Kilat', right: 'Sinonim' },
+          { id: 'p3', left: 'Kucing mengeong', right: 'Subjek + Predikat' }
+        ],
+        extraChoices: ['Kalimat majemuk bertingkat'],
+        pembahasan: 'Pandai dan bodoh berlawanan makna, cepat dan kilat bersinonim, sedangkan "Kucing mengeong" terdiri atas subjek dan predikat.'
+      },
+      {
+        id: 'bind-m-44',
+        mapel: 'Bahasa Indonesia',
+        type: 'MATCHING',
+        stimulus: 'Setiap jenis teks memiliki tujuan yang berbeda saat dibaca oleh masyarakat.',
+        prompt: 'Jodohkan jenis teks berikut dengan tujuannya!',
+        pairs: [
+          { id: 'p1', left: 'Teks petunjuk', right: 'Memberi panduan langkah melakukan sesuatu' },
+          { id: 'p2', left: 'Pengumuman', right: 'Menyampaikan informasi resmi kepada khalayak' },
+          { id: 'p3', left: 'Cerita fiksi', right: 'Menghibur sekaligus menyampaikan pesan moral' }
+        ],
+        extraChoices: ['Menghitung luas bangun datar'],
+        pembahasan: 'Teks petunjuk memberi arahan langkah, pengumuman memberi kabar resmi, dan cerita fiksi menyajikan kisah imajinatif bermakna.'
+      },
+      {
+        id: 'bind-m-45',
+        mapel: 'Bahasa Indonesia',
+        type: 'MATCHING',
+        stimulus: 'Kalimat efektif harus jelas, hemat kata, dan sesuai kaidah ejaan Bahasa Indonesia.',
+        prompt: 'Jodohkan pernyataan berikut dengan penilaian kalimatnya!',
+        pairs: [
+          { id: 'p1', left: '"Kakak menanam bibit cabai di pot."', right: 'Kalimat lengkap (S-P-O-K)' },
+          { id: 'p2', left: '"Para siswa-siswa sedang belajar."', right: 'Pemborosan kata (para + kata ulang)' },
+          { id: 'p3', left: '"Siapa nama ketua kelas lima?"', right: 'Kalimat tanya' }
+        ],
+        extraChoices: ['Kalimat perintah larangan'],
+        pembahasan: '"Para siswa-siswa" boros karena "para" sudah bermakna jamak; kalimat pertama lengkap berpola S-P-O-K; kalimat ketiga berupa pertanyaan.'
+      },
+
+      // --- BAHASA INDONESIA BENAR-SALAH (46 - 50) ---
+      {
+        id: 'bind-tf-46',
+        mapel: 'Bahasa Indonesia',
+        type: 'TF',
+        stimulus: 'Dalam menulis nama orang, nama hari, dan awal kalimat, aturan ejaan mengatur penggunaan huruf kapital.',
+        prompt: 'Tentukan Benar atau Salah untuk pernyataan penggunaan huruf kapital berikut!',
+        statements: [
+          { id: 's1', text: 'Huruf pertama pada awal kalimat selalu ditulis dengan huruf kapital.', answer: true },
+          { id: 's2', text: 'Nama orang seperti "Dewi" ditulis dengan huruf awal kecil.', answer: false },
+          { id: 's3', text: 'Nama hari seperti "Senin" diawali dengan huruf kapital.', answer: true }
+        ],
+        pembahasan: 'Awal kalimat, nama orang, dan nama hari diawali huruf kapital.'
+      },
+      {
+        id: 'bind-tf-47',
+        mapel: 'Bahasa Indonesia',
+        type: 'TF',
+        stimulus: 'Saat membaca teks informasi, pembaca perlu membedakan fakta (hal yang dapat dibuktikan kebenarannya) dan opini (pendapat/penilaian).',
+        prompt: 'Tentukan Benar atau Salah untuk pernyataan berikut!',
+        statements: [
+          { id: 's1', text: 'Ide pokok selalu berada di kalimat terakhir saja.', answer: false },
+          { id: 's2', text: 'Membaca judul dan kalimat utama membantu menemukan topik bacaan.', answer: true },
+          { id: 's3', text: 'Menyimpulkan bacaan berarti merangkum inti informasi secara singkat.', answer: true }
+        ],
+        pembahasan: 'Ide pokok bisa terletak di awal (deduktif), akhir (induktif), maupun awal dan akhir paragraf.'
+      },
+      {
+        id: 'bind-tf-48',
+        mapel: 'Bahasa Indonesia',
+        type: 'TF',
+        stimulus: 'Ketika melakukan wawancara dengan narasumber, pewawancara menyiapkan daftar pertanyaan yang sopan dan jelas.',
+        prompt: 'Tentukan Benar atau Salah mengenai etika wawancara berikut!',
+        statements: [
+          { id: 's1', text: 'Menyapa narasumber dengan salam dan bahasa yang santun termasuk sikap baik.', answer: true },
+          { id: 's2', text: 'Memotong pembicaraan narasumber terus-menerus adalah sikap yang tepat.', answer: false },
+          { id: 's3', text: 'Mengucapkan terima kasih setelah wawancara selesai merupakan bentuk sopan santun.', answer: true }
+        ],
+        pembahasan: 'Wawancara yang baik dilakukan dengan santun, mendengarkan narasumber, dan menutup dengan ucapan terima kasih.'
+      },
+      {
+        id: 'bind-tf-49',
+        mapel: 'Bahasa Indonesia',
+        type: 'TF',
+        stimulus: 'Kamus Besar Bahasa Indonesia (KBBI) membantu kita mengetahui arti kata baku dan maknanya.',
+        prompt: 'Tentukan Benar atau Salah untuk pernyataan kosakata berikut!',
+        statements: [
+          { id: 's1', text: 'Kata "apotek" merupakan bentuk baku dibanding "apotik".', answer: true },
+          { id: 's2', text: 'Kata "aktif" merupakan bentuk baku dibanding "aktip".', answer: true },
+          { id: 's3', text: 'Sinonim dari kata "besar" adalah "kecil".', answer: false }
+        ],
+        pembahasan: 'Bentuk baku adalah "apotek" dan "aktif", sedangkan "besar" dan "kecil" adalah antonim (lawan kata).'
+      },
+      {
+        id: 'bind-tf-50',
+        mapel: 'Bahasa Indonesia',
+        type: 'TF',
+        stimulus: 'Kalimat perintah digunakan untuk meminta atau menyuruh seseorang melakukan tindakan.',
+        prompt: 'Tentukan Benar atau Salah untuk pernyataan tentang kalimat berikut!',
+        statements: [
+          { id: 's1', text: '"Tutuplah pintu ruang kelas itu!" merupakan contoh kalimat perintah.', answer: true },
+          { id: 's2', text: '"Di mana letak kantor kepala sekolah?" merupakan kalimat berita.', answer: false },
+          { id: 's3', text: 'Kalimat berita bertujuan menyampaikan informasi atau kejadian.', answer: true }
+        ],
+        pembahasan: '"Di mana..." adalah kalimat tanya, sedangkan "Tutuplah pintu..." adalah kalimat perintah.'
+      },
+
+      // =========================================================================
+      // 3. MATEMATIKA (25 SOAL: 15 PG, 5 MENJODOHKAN, 5 BENAR-SALAH)
+      // =========================================================================
+      // --- MATEMATIKA PG (51 - 65) ---
+      {
+        id: 'mat-pg-01',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Sebuah toko alat tulis memiliki persediaan 4.250 buku tulis. Pada minggu pertama terjual 1.380 buku, lalu toko tersebut membeli lagi 950 buku dari grosir.',
+        prompt: 'Berapa banyak buku tulis yang ada di toko tersebut sekarang?',
+        options: {
+          A: '3.820 buku',
+          B: '3.920 buku',
+          C: '4.020 buku',
+          D: '2.870 buku'
+        },
+        answer: 'A',
+        pembahasan: '4.250 - 1.380 = 2.870 buku. Kemudian ditambah 950 buku: 2.870 + 950 = 3.820 buku.'
+      },
+      {
+        id: 'mat-pg-02',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Siti memiliki pita sepanjang 3/4 meter. Lani memiliki pita sepanjang 1/2 meter.',
+        prompt: 'Jumlah panjang pita Siti dan Lani seluruhnya adalah ....',
+        options: {
+          A: '4/6 meter',
+          B: '1 1/4 meter',
+          C: '1 1/2 meter',
+          D: '2/4 meter'
+        },
+        answer: 'B',
+        pembahasan: '3/4 + 1/2 = 3/4 + 2/4 = 5/4 meter = 1 1/4 meter.'
+      },
+      {
+        id: 'mat-pg-03',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Sebuah kebun sayur berbentuk persegi panjang dengan panjang 18 meter dan lebar 12 meter. Di sekeliling kebun akan dipasang pagar.',
+        prompt: 'Keliling kebun sayur tersebut adalah ....',
+        options: {
+          A: '30 meter',
+          B: '60 meter',
+          C: '108 meter',
+          D: '216 meter'
+        },
+        answer: 'B',
+        pembahasan: 'Keliling persegi panjang = 2 × (panjang + lebar) = 2 × (18 + 12) = 2 × 30 = 60 meter.'
+      },
+      {
+        id: 'mat-pg-04',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Pak Rudi mengemas 180 kg beras ke dalam karung kecil. Setiap karung berisi 15 kg beras.',
+        prompt: 'Banyak karung kecil yang dibutuhkan Pak Rudi adalah ....',
+        options: {
+          A: '10 karung',
+          B: '12 karung',
+          C: '15 karung',
+          D: '18 karung'
+        },
+        answer: 'B',
+        pembahasan: '180 ÷ 15 = 12 karung.'
+      },
+      {
+        id: 'mat-pg-05',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Sebuah botol air minum berkapasitas 1,5 liter. Paginya diminum 0,65 liter oleh Edo.',
+        prompt: 'Sisa air di dalam botol tersebut adalah ....',
+        options: {
+          A: '0,85 liter',
+          B: '0,95 liter',
+          C: '1,15 liter',
+          D: '2,15 liter'
+        },
+        answer: 'A',
+        pembahasan: '1,50 - 0,65 = 0,85 liter.'
+      },
+      {
+        id: 'mat-pg-06',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Kelipatan persekutuan dari 4 dan 6 adalah bilangan kelipatan 4 yang juga merupakan kelipatan 6.',
+        prompt: 'Kelipatan persekutuan terkecil (KPK) dari 4 dan 6 adalah ....',
+        options: {
+          A: '6',
+          B: '8',
+          C: '12',
+          D: '24'
+        },
+        answer: 'C',
+        pembahasan: 'Kelipatan 4: 4, 8, 12, 16, 24... Kelipatan 6: 6, 12, 18, 24... Bilangan terkecil yang sama adalah 12.'
+      },
+      {
+        id: 'mat-pg-07',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Selembar kertas berbentuk persegi memiliki panjang sisi 15 cm.',
+        prompt: 'Luas kertas persegi tersebut adalah ....',
+        options: {
+          A: '30 cm²',
+          B: '60 cm²',
+          C: '225 cm²',
+          D: '450 cm²'
+        },
+        answer: 'C',
+        pembahasan: 'Luas persegi = sisi × sisi = 15 × 15 = 225 cm².'
+      },
+      {
+        id: 'mat-pg-08',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Sebuah lomba lari dimulai pukul 07.15 dan peserta tercepat tiba di garis finis pukul 07.52.',
+        prompt: 'Lama waktu yang ditempuh peserta tercepat tersebut adalah ....',
+        options: {
+          A: '27 menit',
+          B: '37 menit',
+          C: '47 menit',
+          D: '67 menit'
+        },
+        answer: 'B',
+        pembahasan: 'Menit 52 dikurangi menit 15 sama dengan 37 menit.'
+      },
+      {
+        id: 'mat-pg-09',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Dalam satu kotak terdapat 36 kelereng. Sebanyak 2/3 bagian dari kelereng tersebut berwarna biru.',
+        prompt: 'Banyak kelereng berwarna biru adalah ....',
+        options: {
+          A: '12 butir',
+          B: '18 butir',
+          C: '24 butir',
+          D: '30 butir'
+        },
+        answer: 'C',
+        pembahasan: '(2/3) × 36 = 2 × (36 ÷ 3) = 2 × 12 = 24 butir.'
+      },
+      {
+        id: 'mat-pg-10',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Bu Rina memiliki uang Rp50.000,00. Ia membeli 2 buku gambar masing-masing seharga Rp14.500,00.',
+        prompt: 'Sisa uang Bu Rina setelah membeli buku gambar adalah ....',
+        options: {
+          A: 'Rp21.000,00',
+          B: 'Rp29.000,00',
+          C: 'Rp35.500,00',
+          D: 'Rp19.000,00'
+        },
+        answer: 'A',
+        pembahasan: 'Harga 2 buku = 2 × Rp14.500,00 = Rp29.000,00. Sisa uang = Rp50.000,00 - Rp29.000,00 = Rp21.000,00.'
+      },
+      {
+        id: 'mat-pg-11',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Faktor dari 18 adalah bilangan-bilangan asli yang dapat membagi habis 18.',
+        prompt: 'Faktor persekutuan terbesar (FPB) dari 12 dan 18 adalah ....',
+        options: {
+          A: '2',
+          B: '3',
+          C: '6',
+          D: '12'
+        },
+        answer: 'C',
+        pembahasan: 'Faktor 12: 1, 2, 3, 4, 6, 12. Faktor 18: 1, 2, 3, 6, 9, 18. Faktor persekutuan terbesarnya adalah 6.'
+      },
+      {
+        id: 'mat-pg-12',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Jarak rumah Bayu ke sekolah adalah 2,4 km. Bayu bersepeda pulang-pergi setiap hari sekolah.',
+        prompt: 'Jarak tempuh Bayu pergi dan pulang dari rumah ke sekolah dalam satu hari adalah ....',
+        options: {
+          A: '2,4 km',
+          B: '3,8 km',
+          C: '4,8 km',
+          D: '5,2 km'
+        },
+        answer: 'C',
+        pembahasan: 'Pulang-pergi berarti 2 × 2,4 km = 4,8 km.'
+      },
+      {
+        id: 'mat-pg-13',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Sebuah segitiga memiliki alas 10 cm dan tinggi 8 cm.',
+        prompt: 'Luas segitiga tersebut adalah ....',
+        options: {
+          A: '18 cm²',
+          B: '40 cm²',
+          C: '80 cm²',
+          D: '36 cm²'
+        },
+        answer: 'B',
+        pembahasan: 'Luas segitiga = (alas × tinggi) ÷ 2 = (10 × 8) ÷ 2 = 80 ÷ 2 = 40 cm².'
+      },
+      {
+        id: 'mat-pg-14',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Tabel jumlah siswa yang menyukai ekstrakurikuler: Pramuka 16 anak, Basket 12 anak, Seni Tari 10 anak, Robotika 8 anak.',
+        prompt: 'Selisih siswa yang menyukai Pramuka dan Seni Tari adalah ....',
+        options: {
+          A: '4 anak',
+          B: '6 anak',
+          C: '8 anak',
+          D: '26 anak'
+        },
+        answer: 'B',
+        pembahasan: '16 - 10 = 6 anak.'
+      },
+      {
+        id: 'mat-pg-15',
+        mapel: 'Matematika',
+        type: 'PG',
+        stimulus: 'Pecahan desimal 0,75 dapat diubah menjadi pecahan biasa lalu disederhanakan.',
+        prompt: 'Bentuk pecahan biasa paling sederhana dari 0,75 adalah ....',
+        options: {
+          A: '75/10',
+          B: '3/4',
+          C: '1/4',
+          D: '5/8'
+        },
+        answer: 'B',
+        pembahasan: '0,75 = 75/100. Pembilang dan penyebut dibagi 25 menjadi 3/4.'
+      },
+
+      // --- MATEMATIKA MENJODOHKAN (66 - 70) ---
+      {
+        id: 'mat-m-66',
+        mapel: 'Matematika',
+        type: 'MATCHING',
+        stimulus: 'Hitunglah hasil operasi pecahan dan desimal berikut dengan teliti!',
+        prompt: 'Jodohkan operasi hitung berikut dengan hasilnya!',
+        pairs: [
+          { id: 'p1', left: '1/4 + 2/4', right: '3/4' },
+          { id: 'p2', left: '0,4 + 0,35', right: '0,75' },
+          { id: 'p3', left: '5/6 - 2/6', right: '1/2' }
+        ],
+        extraChoices: ['1,25'],
+        pembahasan: '1/4 + 2/4 = 3/4; 0,4 + 0,35 = 0,75; dan 5/6 - 2/6 = 3/6 = 1/2.'
+      },
+      {
+        id: 'mat-m-67',
+        mapel: 'Matematika',
+        type: 'MATCHING',
+        stimulus: 'Perhatikan ukuran sisi bangun datar berikut: Persegi dengan sisi 8 cm, dan persegi panjang dengan panjang 10 cm dan lebar 4 cm.',
+        prompt: 'Jodohkan perhitungan bangun datar berikut dengan nilainya!',
+        pairs: [
+          { id: 'p1', left: 'Luas persegi (sisi 8 cm)', right: '64 cm²' },
+          { id: 'p2', left: 'Keliling persegi (sisi 8 cm)', right: '32 cm' },
+          { id: 'p3', left: 'Luas persegi panjang (10 cm × 4 cm)', right: '40 cm²' }
+        ],
+        extraChoices: ['24 cm²'],
+        pembahasan: 'Luas persegi = 8 × 8 = 64 cm²; keliling persegi = 4 × 8 = 32 cm; luas persegi panjang = 10 × 4 = 40 cm².'
+      },
+      {
+        id: 'mat-m-68',
+        mapel: 'Matematika',
+        type: 'MATCHING',
+        stimulus: 'Satuan panjang dan berat sering digunakan dalam kehidupan sehari-hari saat mengukur bahan atau belanjaan.',
+        prompt: 'Jodohkan konversi satuan berikut dengan hasil yang benar!',
+        pairs: [
+          { id: 'p1', left: '2 km', right: '2.000 m' },
+          { id: 'p2', left: '3 kg', right: '3.000 gram' },
+          { id: 'p3', left: '150 cm', right: '1,5 m' }
+        ],
+        extraChoices: ['200 m'],
+        pembahasan: '1 km = 1.000 m (2 km = 2.000 m), 1 kg = 1.000 g (3 kg = 3.000 g), dan 150 cm = 1,5 m.'
+      },
+      {
+        id: 'mat-m-69',
+        mapel: 'Matematika',
+        type: 'MATCHING',
+        stimulus: 'Tentukan nilai KPK dan FPB dari pasangan bilangan berikut.',
+        prompt: 'Jodohkan soal KPK/FPB berikut dengan jawabannya!',
+        pairs: [
+          { id: 'p1', left: 'KPK dari 3 dan 5', right: '15' },
+          { id: 'p2', left: 'FPB dari 8 dan 12', right: '4' },
+          { id: 'p3', left: 'KPK dari 6 dan 8', right: '24' }
+        ],
+        extraChoices: ['2'],
+        pembahasan: 'KPK(3,5) = 15; FPB(8,12) = 4; KPK(6,8) = 24.'
+      },
+      {
+        id: 'mat-m-70',
+        mapel: 'Matematika',
+        type: 'MATCHING',
+        stimulus: 'Hitung hasil perkalian dan pembagian bilangan cacah berikut.',
+        prompt: 'Jodohkan operasi hitung berikut dengan hasilnya!',
+        pairs: [
+          { id: 'p1', left: '25 × 4', right: '100' },
+          { id: 'p2', left: '96 ÷ 8', right: '12' },
+          { id: 'p3', left: '15 × 6', right: '90' }
+        ],
+        extraChoices: ['80'],
+        pembahasan: '25 × 4 = 100; 96 ÷ 8 = 12; dan 15 × 6 = 90.'
+      },
+
+      // --- MATEMATIKA BENAR-SALAH (71 - 75) ---
+      {
+        id: 'mat-tf-71',
+        mapel: 'Matematika',
+        type: 'TF',
+        stimulus: 'Perbandingan pecahan dapat dilakukan dengan menyamakan penyebut atau mengubahnya ke bentuk desimal.',
+        prompt: 'Tentukan Benar atau Salah untuk pernyataan pecahan berikut!',
+        statements: [
+          { id: 's1', text: '1/2 sama nilainya dengan 2/4.', answer: true },
+          { id: 's2', text: '3/4 lebih kecil daripada 1/4.', answer: false },
+          { id: 's3', text: '0,5 sama nilainya dengan 1/2.', answer: true }
+        ],
+        pembahasan: '1/2 = 2/4 = 0,5, sedangkan 3/4 lebih besar dari 1/4.'
+      },
+      {
+        id: 'mat-tf-72',
+        mapel: 'Matematika',
+        type: 'TF',
+        stimulus: 'Sebuah persegi panjang berukuran panjang 9 cm dan lebar 5 cm.',
+        prompt: 'Tentukan Benar atau Salah berdasarkan ukuran persegi panjang tersebut!',
+        statements: [
+          { id: 's1', text: 'Keliling persegi panjang tersebut adalah 28 cm.', answer: true },
+          { id: 's2', text: 'Luas persegi panjang tersebut adalah 45 cm².', answer: true },
+          { id: 's3', text: 'Luas persegi panjang tersebut adalah 14 cm².', answer: false }
+        ],
+        pembahasan: 'Keliling = 2 × (9 + 5) = 28 cm; luas = 9 × 5 = 45 cm².'
+      },
+      {
+        id: 'mat-tf-73',
+        mapel: 'Matematika',
+        type: 'TF',
+        stimulus: 'Dalam satu jam terdapat 60 menit, dan dalam satu hari terdapat 24 jam.',
+        prompt: 'Tentukan Benar atau Salah untuk pernyataan satuan waktu berikut!',
+        statements: [
+          { id: 's1', text: '2 jam sama dengan 120 menit.', answer: true },
+          { id: 's2', text: 'Setengah jam sama dengan 45 menit.', answer: false },
+          { id: 's3', text: '1 hari sama dengan 24 jam.', answer: true }
+        ],
+        pembahasan: '2 × 60 = 120 menit; setengah jam = 30 menit; dan 1 hari = 24 jam.'
+      },
+      {
+        id: 'mat-tf-74',
+        mapel: 'Matematika',
+        type: 'TF',
+        stimulus: 'Perhatikan sifat operasi hitung bilangan cacah: penjumlahan bersifat komutatif (pertukaran).',
+        prompt: 'Tentukan Benar atau Salah untuk pernyataan operasi hitung berikut!',
+        statements: [
+          { id: 's1', text: '45 + 30 hasilnya sama dengan 30 + 45.', answer: true },
+          { id: 's2', text: '100 - 25 hasilnya sama dengan 25 - 100.', answer: false },
+          { id: 's3', text: '12 × 5 hasilnya 60.', answer: true }
+        ],
+        pembahasan: 'Penjumlahan berlaku sifat pertukaran (75 = 75), tetapi pengurangan tidak komutatif.'
+      },
+      {
+        id: 'mat-tf-75',
+        mapel: 'Matematika',
+        type: 'TF',
+        stimulus: 'Data nilai ulangan matematika 5 siswa: 80, 85, 90, 75, 90.',
+        prompt: 'Tentukan Benar atau Salah berdasarkan data nilai tersebut!',
+        statements: [
+          { id: 's1', text: 'Nilai tertinggi dari data tersebut adalah 90.', answer: true },
+          { id: 's2', text: 'Nilai terendah dari data tersebut adalah 75.', answer: true },
+          { id: 's3', text: 'Jumlah seluruh nilai kelima siswa tersebut adalah 300.', answer: false }
+        ],
+        pembahasan: 'Nilai tertinggi 90, terendah 75, dan jumlahnya 80 + 85 + 90 + 75 + 90 = 420.'
+      }
+    ];
+
+    // ==================== STATE APLIKASI ====================
+    let bankQuestions = [];
+    let currentView = 'setup'; // 'setup' | 'exam' | 'result' | 'teacher'
+    let viewBeforeTeacher = 'setup';
+    let lastResult = null;
+    let reviewFilter = 'ALL'; // 'ALL' | 'NEEDS_STUDY' | 'FULL_CORRECT'
+    let confirmCallback = null;
+
+    let examState = {
+      studentName: '',
+      studentClass: 'Kelas 5 SD/MI',
+      mapel: 'IPAS',
+      durationMinutes: 40,
+      remainingSeconds: 2400,
+      questions: [],
+      currentIndex: 0,
+      answers: {}, // { [qId]: string (PG) | { [pairId]: string } (MATCHING) | { [stmtId]: boolean } (TF) }
+      doubts: {}   // { [qId]: true }
+    };
+
+    let timerInterval = null;
+    let toastTimer = null;
+
+    // ==================== STORAGE & UTILITAS ====================
+    function loadBankQuestions() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_Q5);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            bankQuestions = parsed;
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Gagal memuat bank soal dari localStorage:', err);
+      }
+      bankQuestions = structuredClone(DEFAULT_BANK_75);
+      saveBankQuestions();
+    }
+
+    function saveBankQuestions() {
+      try {
+        localStorage.setItem(STORAGE_KEY_Q5, JSON.stringify(bankQuestions));
+      } catch (err) {
+        console.warn('Gagal menyimpan bank soal ke localStorage:', err);
+      }
+    }
+
+    function showToast(msg, emoji = '✨') {
+      const banner = document.getElementById('toast-banner');
+      const emojiEl = document.getElementById('toast-emoji');
+      const msgEl = document.getElementById('toast-message');
+      if (!banner || !emojiEl || !msgEl) return;
+
+      emojiEl.textContent = emoji;
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      if (typeof str !== 'string') return '';
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function getTypeLabel(type) {
+      if (type === 'PG') return 'Pilihan Ganda';
+      if (type === 'MATCHING') return 'Menjodohkan';
+      if (type === 'TF') return 'Benar-Salah';
+      return type;
+    }
+
+    function getQuestionsForMapel(mapel) {
+      return bankQuestions.filter((q) => q.mapel === mapel);
+    }
+
+    // ==================== PENILAIAN PER SOAL ====================
+    /**
+     * Mengevaluasi jawaban siswa untuk satu butir soal.
+     * Mengembalikan:
+     * - credit: 0.0 s.d 1.0 (bobot skor butir soal)
+     * - status: 'FULL_CORRECT' | 'PARTIAL' | 'WRONG' | 'EMPTY'
+     * - matchedCount / totalParts (untuk Menjodohkan & Benar-Salah)
+     */
+    function evaluateQuestion(q, userAnswer) {
+      if (q.type === 'PG') {
+        if (!userAnswer) {
+          return { credit: 0, status: 'EMPTY', correctParts: 0, totalParts: 1 };
+        }
+        const isRight = userAnswer === q.answer;
+        return {
+          credit: isRight ? 1 : 0,
+          status: isRight ? 'FULL_CORRECT' : 'WRONG',
+          correctParts: isRight ? 1 : 0,
+          totalParts: 1
+        };
+      }
+
+      if (q.type === 'MATCHING') {
+        const pairs = q.pairs || [];
+        const totalParts = Math.max(1, pairs.length);
+        const ansMap = userAnswer && typeof userAnswer === 'object' ? userAnswer : {};
+
+        let filledCount = 0;
+        let rightCount = 0;
+
+        pairs.forEach((p) => {
+          const val = ansMap[p.id];
+          if (val && val.trim() !== '') {
+            filledCount += 1;
+            if (val === p.right) rightCount += 1;
+          }
+        });
+
+        if (filledCount === 0) {
+          return { credit: 0, status: 'EMPTY', correctParts: 0, totalParts };
+        }
+
+        const credit = rightCount / totalParts;
+        let status = 'WRONG';
+        if (rightCount === totalParts) status = 'FULL_CORRECT';
+        else if (rightCount > 0) status = 'PARTIAL';
+
+        return { credit, status, correctParts: rightCount, totalParts };
+      }
+
+      if (q.type === 'TF') {
+        const stmts = q.statements || [];
+        const totalParts = Math.max(1, stmts.length);
+        const ansMap = userAnswer && typeof userAnswer === 'object' ? userAnswer : {};
+
+        let filledCount = 0;
+        let rightCount = 0;
+
+        stmts.forEach((st) => {
+          const val = ansMap[st.id];
+          if (typeof val === 'boolean') {
+            filledCount += 1;
+            if (val === Boolean(st.answer)) rightCount += 1;
+          }
+        });
+
+        if (filledCount === 0) {
+          return { credit: 0, status: 'EMPTY', correctParts: 0, totalParts };
+        }
+
+        const credit = rightCount / totalParts;
+        let status = 'WRONG';
+        if (rightCount === totalParts) status = 'FULL_CORRECT';
+        else if (rightCount > 0) status = 'PARTIAL';
+
+        return { credit, status, correctParts: rightCount, totalParts };
+      }
+
+      return { credit: 0, status: 'EMPTY', correctParts: 0, totalParts: 1 };
+    }
+
+    function isQuestionAnswered(q, userAnswer) {
+      if (!userAnswer) return false;
+      if (q.type === 'PG') {
+        return typeof userAnswer === 'string' && userAnswer.trim() !== '';
+      }
+      if (q.type === 'MATCHING') {
+        if (typeof userAnswer !== 'object') return false;
+        return (q.pairs || []).some((p) => Boolean(userAnswer[p.id] && userAnswer[p.id].trim() !== ''));
+      }
+      if (q.type === 'TF') {
+        if (typeof userAnswer !== 'object') return false;
+        return (q.statements || []).some((st) => typeof userAnswer[st.id] === 'boolean');
+      }
+      return false;
+    }
+
+    // ==================== NAVIGASI LAYAR & HEADER ====================
+    function switchView(view) {
+      currentView = view;
+      document.getElementById('view-setup').classList.toggle('hidden', view !== 'setup');
+      document.getElementById('view-exam').classList.toggle('hidden', view !== 'exam');
+      document.getElementById('view-result').classList.toggle('hidden', view !== 'result');
+      document.getElementById('view-teacher').classList.toggle('hidden', view !== 'teacher');
+
+      renderHeader();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderHeader() {
+      const rightArea = document.getElementById('header-right-area');
+      if (!rightArea) return;
+
+      if (currentView === 'exam') {
+        // Peringatan warna merah jika sisa waktu < 5 menit (300 detik)
+        const isWarning = examState.remainingSeconds < 300;
+        rightArea.innerHTML = `
+          <div id="exam-timer-pill" class="flex items-center gap-2 px-3.5 py-2 rounded-2xl font-display font-bold text-sm sm:text-base border-2 transition ${
+            isWarning
+              ? 'bg-rose-50 text-rose-600 border-rose-400 animate-pulse'
+              : 'bg-indigo-50 text-indigo-700 border-indigo-200'
+          }">
+            <span>⏱️</span>
+            <span id="exam-timer-text">${formatClock(examState.remainingSeconds)}</span>
+          </div>
+        `;
+      } else {
+        rightArea.innerHTML = `
+          <button
+            type="button"
+            id="header-btn-teacher"
+            class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer"
+          >
+            <span>👩‍🏫</span>
+            <span>Mode Guru</span>
+            <span class="bg-amber-500 text-white text-[11px] px-2 py-0.5 rounded-full">${bankQuestions.length}</span>
+          </button>
+        `;
+        document.getElementById('header-btn-teacher')?.addEventListener('click', () => {
+          openTeacherMode(currentView);
+        });
+      }
+    }
+
+    // ==================== 1. LAYAR AWAL / PERSIAPAN ====================
+    function updateSetupMapelSummary() {
+      const mapel = document.getElementById('select-mapel')?.value || 'IPAS';
+      const list = getQuestionsForMapel(mapel);
+      const pgCount = list.filter((q) => q.type === 'PG').length;
+      const matchCount = list.filter((q) => q.type === 'MATCHING').length;
+      const tfCount = list.filter((q) => q.type === 'TF').length;
+
+      document.getElementById('summary-mapel-title').textContent = `Komposisi Soal: ${mapel}`;
+      document.getElementById('summary-total-soal').textContent = `Total: ${list.length} Soal`;
+      document.getElementById('summary-count-pg').textContent = pgCount;
+      document.getElementById('summary-count-match').textContent = matchCount;
+      document.getElementById('summary-count-tf').textContent = tfCount;
+
+      const btnStart = document.getElementById('btn-mulai-ujian');
+      if (btnStart) {
+        btnStart.disabled = list.length === 0;
+        btnStart.classList.toggle('opacity-50', list.length === 0);
+        btnStart.classList.toggle('pointer-events-none', list.length === 0);
+      }
+    }
+
+    function setDurationMinutes(mins) {
+      const cleanMins = Math.min(180, Math.max(5, parseInt(mins, 10) || 40));
+      examState.durationMinutes = cleanMins;
+      const customInput = document.getElementById('input-durasi-custom');
+      if (customInput) customInput.value = cleanMins;
+
+      document.querySelectorAll('.durasi-preset-btn').forEach((btn) => {
+        const val = parseInt(btn.getAttribute('data-min'), 10);
+        if (val === cleanMins) {
+          btn.className = 'durasi-preset-btn py-3 px-2.5 rounded-2xl border-2 border-indigo-600 bg-indigo-50 font-bold text-sm text-indigo-700 transition cursor-pointer';
+        } else {
+          btn.className = 'durasi-preset-btn py-3 px-2.5 rounded-2xl border-2 border-slate-200 font-bold text-sm text-slate-700 hover:border-indigo-300 transition cursor-pointer';
+        }
+      });
+    }
+
+    function handleStartExamSubmit(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('input-nama');
+      const errName = document.getElementById('error-nama');
+      const studentName = (nameInput?.value || '').trim();
+
+      if (!studentName) {
+        errName?.classList.remove('hidden');
+        nameInput?.classList.add('border-rose-400', 'bg-rose-50/40');
+        nameInput?.focus();
+        return;
+      }
+
+      errName?.classList.add('hidden');
+      nameInput?.classList.remove('border-rose-400', 'bg-rose-50/40');
+
+      const studentClass = (document.getElementById('input-sekolah-kelas')?.value || 'Kelas 5 SD/MI').trim() || 'Kelas 5 SD/MI';
+      const mapel = document.getElementById('select-mapel')?.value || 'IPAS';
+      const customDur = parseInt(document.getElementById('input-durasi-custom')?.value || '40', 10);
+      const durationMinutes = Math.min(180, Math.max(5, customDur || 40));
+
+      const mapelQuestions = structuredClone(getQuestionsForMapel(mapel));
+      if (mapelQuestions.length === 0) {
+        showToast(`Belum ada soal untuk ${mapel}.`, '⚠️');
+        return;
+      }
+
+      examState = {
+        studentName,
+        studentClass,
+        mapel,
+        durationMinutes,
+        remainingSeconds: durationMinutes * 60,
+        questions: mapelQuestions,
+        currentIndex: 0,
+        answers: {},
+        doubts: {}
+      };
+
+      switchView('exam');
+      renderExamScreen();
+      startTimer();
+      showToast(`Selamat mengerjakan ${mapel}, ${studentName}!`, '🚀');
+    }
+
+    // ==================== 2. TIMER & LAYAR UJIAN CBT ====================
+    function startTimer() {
+      stopTimer();
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        if (currentView !== 'exam') return;
+
+        examState.remainingSeconds -= 1;
+        updateTimerDisplay();
+
+        if (examState.remainingSeconds <= 0) {
+          stopTimer();
+          showToast('Waktu habis! Ujian dikumpulkan otomatis.', '⏰');
+          submitExam(true);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const textEl = document.getElementById('exam-timer-text');
+      const pillEl = document.getElementById('exam-timer-pill');
+      if (textEl) textEl.textContent = formatClock(examState.remainingSeconds);
+
+      if (pillEl) {
+        const isWarning = examState.remainingSeconds < 300;
+        pillEl.className = `flex items-center gap-2 px-3.5 py-2 rounded-2xl font-display font-bold text-sm sm:text-base border-2 transition ${
+          isWarning
+            ? 'bg-rose-50 text-rose-600 border-rose-400 animate-pulse'
+            : 'bg-indigo-50 text-indigo-700 border-indigo-200'
+        }`;
+      }
+    }
+
+    function renderExamScreen() {
+      const total = examState.questions.length;
+      if (total === 0) return;
+
+      if (examState.currentIndex >= total) {
+        examState.currentIndex = total - 1;
+      }
+
+      const q = examState.questions[examState.currentIndex];
+      const userAns = examState.answers[q.id];
+      const isDoubt = Boolean(examState.doubts[q.id]);
+      const answered = isQuestionAnswered(q, userAns);
+
+      document.getElementById('exam-mapel-badge').textContent = examState.mapel;
+      document.getElementById('exam-student-name').textContent = examState.studentName;
+      document.getElementById('exam-student-class').textContent = examState.studentClass;
+
+      document.getElementById('q-number-label').textContent = `Soal ${examState.currentIndex + 1} dari ${total}`;
+      document.getElementById('q-type-badge').textContent = getTypeLabel(q.type);
+
+      const statusPill = document.getElementById('q-status-pill');
+      if (isDoubt) {
+        statusPill.textContent = '🤔 Ragu-Ragu';
+        statusPill.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900';
+      } else if (answered) {
+        statusPill.textContent = '✓ Terjawab';
+        statusPill.className = 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800';
+      } else {
+        statusPill.textContent = 'Belum Dijawab';
+        statusPill.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600';
+      }
+
+      // Render Stimulus
+      const stimulusEl = document.getElementById('q-stimulus-content');
+      const stimulusLines = (q.stimulus || '').split('\n').filter((line) => line.trim() !== '');
+      stimulusEl.innerHTML = stimulusLines
+        .map((line) => `<p>${escapeHtml(line)}</p>`)
+        .join('');
+
+      // Render Pertanyaan
+      document.getElementById('q-prompt-text').textContent = q.prompt;
+
+      // Render Area Jawaban sesuai Tipe Soal
+      renderAnswerControls(q, userAns);
+
+      // Tombol Prev / Next / Ragu-Ragu
+      document.getElementById('btn-q-prev').disabled = examState.currentIndex === 0;
+      document.getElementById('btn-q-next').disabled = examState.currentIndex === total - 1;
+
+      const doubtBtn = document.getElementById('btn-q-doubt');
+      const doubtIcon = document.getElementById('btn-doubt-icon');
+      const doubtText = document.getElementById('btn-doubt-text');
+      if (isDoubt) {
+        doubtBtn.className = 'py-3.5 px-5 rounded-2xl border-2 border-amber-500 bg-amber-400 text-slate-950 font-extrabold text-sm sm:text-base transition flex items-center gap-2 cursor-pointer';
+        doubtIcon.textContent = '⭐';
+        doubtText.textContent = 'Ragu-Ragu (Aktif)';
+      } else {
+        doubtBtn.className = 'py-3.5 px-5 rounded-2xl border-2 border-amber-400 bg-amber-50 hover:bg-amber-100 text-amber-950 font-bold text-sm sm:text-base transition flex items-center gap-2 cursor-pointer';
+        doubtIcon.textContent = '🤔';
+        doubtText.textContent = 'Ragu-Ragu';
+      }
+
+      renderPaletteAndStats();
+    }
+
+    function renderAnswerControls(q, userAns) {
+      const area = document.getElementById('q-answer-area');
+      area.innerHTML = '';
+
+      // 1. TIPE PILIHAN GANDA (PG)
+      if (q.type === 'PG') {
+        const list = document.createElement('div');
+        list.className = 'space-y-3';
+
+        ['A', 'B', 'C', 'D'].forEach((optKey) => {
+          const isSelected = userAns === optKey;
+          const optText = q.options?.[optKey] || '';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `w-full text-left p-4 rounded-2xl border-2 transition flex items-center gap-3.5 cursor-pointer ${
+            isSelected
+              ? 'border-indigo-600 bg-indigo-50/90 text-indigo-950 shadow-xs'
+              : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-slate-800'
+          }`;
+
+          btn.innerHTML = `
+            <span class="w-10 h-10 rounded-xl font-display font-bold text-base flex items-center justify-center shrink-0 ${
+              isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 border border-slate-200'
+            }">${optKey}</span>
+            <span class="text-sm sm:text-base font-semibold leading-snug flex-1">${escapeHtml(optText)}</span>
+            ${isSelected ? '<span class="text-indigo-600 font-extrabold text-lg">✓</span>' : ''}
+          `;
+
+          btn.addEventListener('click', () => {
+            examState.answers[q.id] = optKey;
+            renderExamScreen();
+          });
+
+          list.appendChild(btn);
+        });
+
+        area.appendChild(list);
+        return;
+      }
+
+      // 2. TIPE MENJODOHKAN (MATCHING)
+      if (q.type === 'MATCHING') {
+        const pairs = q.pairs || [];
+        const currentMap = userAns && typeof userAns === 'object' ? userAns : {};
+
+        // Kumpulkan semua pilihan kanan (dari pasangan + pengecoh) secara unik
+        const allChoicesSet = new Set();
+        pairs.forEach((p) => {
+          if (p.right) allChoicesSet.add(p.right);
+        });
+        (q.extraChoices || []).forEach((ex) => {
+          if (ex && ex.trim()) allChoicesSet.add(ex.trim());
+        });
+        const choices = Array.from(allChoicesSet);
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'space-y-3.5';
+
+        // Tampilkan daftar pilihan pasangan sebagai panduan bacaan
+        const bankBox = document.createElement('div');
+        bankBox.className = 'p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm';
+        bankBox.innerHTML = `
+          <p class="font-extrabold text-slate-700 mb-2">Pilihan Pasangan Tersedia:</p>
+          <div class="flex flex-wrap gap-2">
+            ${choices
+              .map((c) => `<span class="px-3 py-1 rounded-xl bg-white border border-slate-200 font-semibold text-slate-800">${escapeHtml(c)}</span>`)
+              .join('')}
+          </div>
+        `;
+        wrapper.appendChild(bankBox);
+
+        pairs.forEach((pair, idx) => {
+          const row = document.createElement('div');
+          row.className = 'p-4 rounded-2xl border-2 border-slate-200/90 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+          const leftSide = document.createElement('div');
+          leftSide.className = 'flex items-start gap-2.5 sm:max-w-[52%]';
+          leftSide.innerHTML = `
+            <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${escapeHtml(pair.left)}</p>
+          `;
+
+          const selectEl = document.createElement('select');
+          selectEl.className = 'w-full sm:w-[46%] px-3.5 py-3 rounded-xl border-2 border-slate-200 focus:border-indigo-500 bg-slate-50/60 font-bold text-sm text-slate-800 cursor-pointer';
+
+          const placeholderOpt = document.createElement('option');
+          placeholderOpt.value = '';
+          placeholderOpt.textContent = '-- Pilih Pasangan --';
+          selectEl.appendChild(placeholderOpt);
+
+          choices.forEach((choiceText) => {
+            const opt = document.createElement('option');
+            opt.value = choiceText;
+            opt.textContent = choiceText;
+            if (currentMap[pair.id] === choiceText) opt.selected = true;
+            selectEl.appendChild(opt);
+          });
+
+          selectEl.addEventListener('change', (e) => {
+            const updated = { ...(examState.answers[q.id] || {}) };
+            if (e.target.value) {
+              updated[pair.id] = e.target.value;
+            } else {
+              delete updated[pair.id];
+            }
+            examState.answers[q.id] = updated;
+            renderPaletteAndStats();
+          });
+
+          row.appendChild(leftSide);
+          row.appendChild(selectEl);
+          wrapper.appendChild(row);
+        });
+
+        area.appendChild(wrapper);
+        return;
+      }
+
+      // 3. TIPE BENAR-SALAH (TF)
+      if (q.type === 'TF') {
+        const stmts = q.statements || [];
+        const currentMap = userAns && typeof userAns === 'object' ? userAns : {};
+
+        const wrapper = document.createElement('div');
+        wrapper.className = 'space-y-3.5';
+
+        stmts.forEach((st, idx) => {
+          const currentVal = currentMap[st.id]; // true | false | undefined
+          const isTrueSelected = currentVal === true;
+          const isFalseSelected = currentVal === false;
+
+          const row = document.createElement('div');
+          row.className = 'p-4 rounded-2xl border-2 border-slate-200/90 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3.5';
+
+          const textDiv = document.createElement('div');
+          textDiv.className = 'flex items-start gap-2.5 flex-1';
+          textDiv.innerHTML = `
+            <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 font-display font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <p class="text-sm sm:text-base font-bold text-slate-900 leading-snug">${escapeHtml(st.text)}</p>
+          `;
+
+          const btnGroup = document.createElement('div');
+          btnGroup.className = 'flex items-center gap-2.5 shrink-0';
+
+          const btnTrue = document.createElement('button');
+          btnTrue.type = 'button';
+          btnTrue.className = `px-4 py-2.5 rounded-xl border-2 font-extrabold text-sm transition cursor-pointer ${
+            isTrueSelected
+              ? 'border-emerald-600 bg-emerald-600 text-white shadow-xs'
+              : 'border-slate-200 bg-slate-50 hover:border-emerald-400 text-slate-700'
+          }`;
+          btnTrue.textContent = 'Benar';
+
+          const btnFalse = document.createElement('button');
+          btnFalse.type = 'button';
+          btnFalse.className = `px-4 py-2.5 rounded-xl border-2 font-extrabold text-sm transition cursor-pointer ${
+            isFalseSelected
+              ? 'border-rose-600 bg-rose-600 text-white shadow-xs'
+              : 'border-slate-200 bg-slate-50 hover:border-rose-400 text-slate-700'
+          }`;
+          btnFalse.textContent = 'Salah';
+
+          btnTrue.addEventListener('click', () => {
+            const updated = { ...(examState.answers[q.id] || {}), [st.id]: true };
+            examState.answers[q.id] = updated;
+            renderExamScreen();
+          });
+
+          btnFalse.addEventListener('click', () => {
+            const updated = { ...(examState.answers[q.id] || {}), [st.id]: false };
+            examState.answers[q.id] = updated;
+            renderExamScreen();
+          });
+
+          btnGroup.appendChild(btnTrue);
+          btnGroup.appendChild(btnFalse);
+          row.appendChild(textDiv);
+          row.appendChild(btnGroup);
+          wrapper.appendChild(row);
+        });
+
+        area.appendChild(wrapper);
+      }
+    }
+
+    function renderPaletteAndStats() {
+      const palette = document.getElementById('exam-number-palette');
+      const total = examState.questions.length;
+
+      let answeredCount = 0;
+      let doubtCount = 0;
+      let unansweredCount = 0;
+
+      if (palette) palette.innerHTML = '';
+
+      examState.questions.forEach((q, idx) => {
+        const isCurrent = idx === examState.currentIndex;
+        const isDoubt = Boolean(examState.doubts[q.id]);
+        const isAns = isQuestionAnswered(q, examState.answers[q.id]);
+
+        if (isDoubt) doubtCount += 1;
+        if (isAns) answeredCount += 1;
+        else unansweredCount += 1;
+
+        if (palette) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+
+          let baseStyle = 'bg-white border-2 border-slate-300 text-slate-700 hover:border-indigo-400';
+          if (isDoubt) {
+            baseStyle = 'bg-amber-400 border-2 border-amber-500 text-slate-950 font-extrabold';
+          } else if (isAns) {
+            baseStyle = 'bg-emerald-500 border-2 border-emerald-600 text-white font-extrabold';
+          }
+
+          const activeRing = isCurrent ? 'ring-3 ring-indigo-600 ring-offset-2 scale-105' : '';
+          btn.className = `h-11 rounded-xl font-display font-bold text-sm flex items-center justify-center transition cursor-pointer ${baseStyle} ${activeRing}`;
+          btn.textContent = idx + 1;
+
+          btn.addEventListener('click', () => {
+            examState.currentIndex = idx;
+            renderExamScreen();
+          });
+
+          palette.appendChild(btn);
+        }
+      });
+
+      document.getElementById('exam-count-answered').textContent = answeredCount;
+      document.getElementById('exam-count-total').textContent = total;
+      document.getElementById('exam-count-doubt').textContent = doubtCount;
+
+      document.getElementById('legend-unanswered').textContent = unansweredCount;
+      document.getElementById('legend-answered').textContent = answeredCount;
+      document.getElementById('legend-doubt').textContent = doubtCount;
+    }
+
+    // ==================== MODAL KONFIRMASI SUBMIT & PENILAIAN ====================
+    function openSubmitModal() {
+      const total = examState.questions.length;
+      let answered = 0;
+      let unanswered = 0;
+      let flagged = 0;
+
+      examState.questions.forEach((q) => {
+        if (examState.doubts[q.id]) flagged += 1;
+        if (isQuestionAnswered(q, examState.answers[q.id])) answered += 1;
+        else unanswered += 1;
+      });
+
+      document.getElementById('submit-modal-summary').textContent =
+        `Kamu telah menjawab ${answered} dari ${total} soal (${unanswered} belum dijawab, ${flagged} ragu-ragu).`;
+
+      const warnBox = document.getElementById('submit-modal-warnings');
+      const notes = [];
+      if (unanswered > 0) notes.push(`${unanswered} soal belum dijawab`);
+      if (flagged > 0) notes.push(`${flagged} soal ditandai ragu-ragu`);
+
+      if (notes.length > 0) {
+        warnBox.textContent = `Perhatian: Masih ada ${notes.join(' dan ')}. Yakin ingin mengumpulkan sekarang?`;
+        warnBox.classList.remove('hidden');
+      } else {
+        warnBox.classList.add('hidden');
+      }
+
+      document.getElementById('modal-submit-exam').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('modal-submit-exam').classList.add('hidden');
+    }
+
+    function submitExam(autoSubmitted = false) {
+      stopTimer();
+      closeSubmitModal();
+
+      const total = examState.questions.length;
+      let totalCredit = 0;
+      let fullCorrectCount = 0;
+      let wrongCount = 0;
+      let emptyCount = 0;
+
+      const typeStats = {
+        PG: { label: 'Pilihan Ganda', total: 0, fullCorrect: 0, creditSum: 0 },
+        MATCHING: { label: 'Menjodohkan', total: 0, fullCorrect: 0, creditSum: 0 },
+        TF: { label: 'Benar-Salah', total: 0, fullCorrect: 0, creditSum: 0 }
+      };
+
+      const itemReviews = examState.questions.map((q, idx) => {
+        const uAns = examState.answers[q.id];
+        const evalRes = evaluateQuestion(q, uAns);
+
+        totalCredit += evalRes.credit;
+        if (evalRes.status === 'FULL_CORRECT') fullCorrectCount += 1;
+        else if (evalRes.status === 'EMPTY') emptyCount += 1;
+        else wrongCount += 1;
+
+        if (typeStats[q.type]) {
+          typeStats[q.type].total += 1;
+          typeStats[q.type].creditSum += evalRes.credit;
+          if (evalRes.status === 'FULL_CORRECT') typeStats[q.type].fullCorrect += 1;
+        }
+
+        return {
+          number: idx + 1,
+          question: q,
+          userAnswer: uAns,
+          evalRes
+        };
+      });
+
+      const finalScore = total > 0 ? Math.round((totalCredit / total) * 100) : 0;
+
+      lastResult = {
+        studentName: examState.studentName,
+        studentClass: examState.studentClass,
+        mapel: examState.mapel,
+        total,
+        finalScore,
+        fullCorrectCount,
+        wrongCount,
+        emptyCount,
+        autoSubmitted,
+        typeStats,
+        itemReviews
+      };
+
+      reviewFilter = 'ALL';
+      switchView('result');
+      renderResultScreen();
+    }
+
+    // ==================== 3. LAYAR HASIL & PEMBAHASAN ====================
+    function renderResultScreen() {
+      if (!lastResult) return;
+
+      const {
+        studentName,
+        studentClass,
+        mapel,
+        total,
+        finalScore,
+        fullCorrectCount,
+        wrongCount,
+        emptyCount,
+        autoSubmitted,
+        typeStats,
+        itemReviews
+      } = lastResult;
+
+      document.getElementById('res-student-name').textContent = studentName;
+      document.getElementById('res-student-meta').textContent = `${studentClass} • ${mapel} (${total} Soal)`;
+      document.getElementById('res-time-note').textContent = autoSubmitted
+        ? '⏰ Dikumpulkan otomatis karena waktu habis.'
+        : '✅ Dikumpulkan tepat waktu.';
+
+      document.getElementById('res-score-value').textContent = finalScore;
+      document.getElementById('res-count-correct').textContent = fullCorrectCount;
+      document.getElementById('res-count-wrong').textContent = wrongCount;
+      document.getElementById('res-count-empty').textContent = emptyCount;
+
+      // Pesan Kelulusan / Semangat
+      const badgeEl = document.getElementById('res-badge');
+      const encTitle = document.getElementById('res-encouragement-title');
+      const encDesc = document.getElementById('res-encouragement-desc');
+      const circleEl = document.getElementById('res-score-circle');
+
+      if (finalScore >= 75) {
+        badgeEl.textContent = '🏆 Lulus KKM / Sangat Baik';
+        badgeEl.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-100 text-emerald-800';
+        encTitle.textContent = 'Hebat, Pertahankan!';
+        encDesc.textContent = 'Kamu sudah menguasai sebagian besar materi stimulus dengan sangat baik.';
+        circleEl.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex flex-col items-center justify-center shadow-lg shrink-0';
+      } else if (finalScore >= 55) {
+        badgeEl.textContent = '👍 Cukup Baik • Yuk Tingkatkan';
+        badgeEl.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-indigo-100 text-indigo-800';
+        encTitle.textContent = 'Bagus, Sedikit Lagi!';
+        encDesc.textContent = 'Periksa kembali bagian stimulus dan pembahasan agar pemahamanmu makin mantap.';
+        circleEl.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-indigo-600 to-blue-500 text-white flex flex-col items-center justify-center shadow-lg shrink-0';
+      } else {
+        badgeEl.textContent = '🌱 Perlu Latihan Tambahan';
+        badgeEl.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-amber-100 text-amber-900';
+        encTitle.textContent = 'Jangan Patah Semangat!';
+        encDesc.textContent = 'Baca pembahasan tiap soal dengan pelan-pelan lalu coba ulangi latihannya ya.';
+        circleEl.className = 'w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 text-white flex flex-col items-center justify-center shadow-lg shrink-0';
+      }
+
+      // Rincian per Tipe Soal
+      const breakdownEl = document.getElementById('res-type-breakdown');
+      breakdownEl.innerHTML = '';
+      ['PG', 'MATCHING', 'TF'].forEach((tKey) => {
+        const st = typeStats[tKey];
+        const avgPct = st.total > 0 ? Math.round((st.creditSum / st.total) * 100) : 0;
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-sm text-slate-900">${escapeHtml(st.label)}</span>
+            <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-indigo-100 text-indigo-800">${avgPct}%</span>
+          </div>
+          <p class="text-xs text-slate-600">
+            Benar penuh: <strong>${st.fullCorrect}</strong> dari <strong>${st.total}</strong> soal
+          </p>
+        `;
+        breakdownEl.appendChild(card);
+      });
+
+      // Gaya Tombol Filter Review
+      document.querySelectorAll('.review-filter-btn').forEach((btn) => {
+        const f = btn.getAttribute('data-filter');
+        btn.className =
+          f === reviewFilter
+            ? 'review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-white text-indigo-700 shadow-xs cursor-pointer'
+            : 'review-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:text-slate-900 cursor-pointer';
+      });
+
+      // Daftar Pembahasan per Butir
+      const reviewList = document.getElementById('res-review-list');
+      reviewList.innerHTML = '';
+
+      const filteredItems = itemReviews.filter((item) => {
+        if (reviewFilter === 'FULL_CORRECT') return item.evalRes.status === 'FULL_CORRECT';
+        if (reviewFilter === 'NEEDS_STUDY') return item.evalRes.status !== 'FULL_CORRECT';
+        return true;
+      });
+
+      if (filteredItems.length === 0) {
+        reviewList.innerHTML = `
+          <div class="text-center py-8 bg-slate-50 rounded-2xl border border-slate-100 text-sm font-bold text-slate-500">
+            Tidak ada soal pada kategori filter ini.
+          </div>
+        `;
+        return;
+      }
+
+      filteredItems.forEach((item) => {
+        const { number, question: q, userAnswer, evalRes } = item;
+
+        let badgeHtml = '';
+        let borderCls = 'border-slate-200 bg-white';
+        if (evalRes.status === 'FULL_CORRECT') {
+          badgeHtml = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">✓ Benar</span>`;
+          borderCls = 'border-emerald-200 bg-emerald-50/20';
+        } else if (evalRes.status === 'PARTIAL') {
+          badgeHtml = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">◐ Benar Sebagian (${evalRes.correctParts}/${evalRes.totalParts})</span>`;
+          borderCls = 'border-amber-200 bg-amber-50/25';
+        } else if (evalRes.status === 'EMPTY') {
+          badgeHtml = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-200 text-slate-700">— Tidak Dijawab</span>`;
+          borderCls = 'border-slate-200 bg-slate-50/50';
+        } else {
+          badgeHtml = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800">✕ Belum Tepat</span>`;
+          borderCls = 'border-rose-200 bg-rose-50/20';
+        }
+
+        const answerDetailHtml = buildAnswerReviewDetail(q, userAnswer);
+
+        const card = document.createElement('div');
+        card.className = `rounded-2xl border-2 p-5 space-y-3 ${borderCls}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-display font-bold text-xs">No. ${number}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold text-xs">${escapeHtml(getTypeLabel(q.type))}</span>
+            </div>
+            ${badgeHtml}
+          </div>
+
+          <p class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">${escapeHtml(q.prompt)}</p>
+
+          ${answerDetailHtml}
+
+          <div class="p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-100 text-xs sm:text-sm text-indigo-950">
+            <span class="font-extrabold text-indigo-900">💡 Pembahasan: </span>
+            <span class="leading-relaxed">${escapeHtml(q.pembahasan || '-')}</span>
+          </div>
+        `;
+        reviewList.appendChild(card);
+      });
+    }
+
+    function buildAnswerReviewDetail(q, userAnswer) {
+      if (q.type === 'PG') {
+        const uText = userAnswer ? `${userAnswer}. ${q.options?.[userAnswer] || ''}` : 'Tidak dijawab';
+        const cText = `${q.answer}. ${q.options?.[q.answer] || ''}`;
+        return `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+            <div class="p-3 rounded-xl bg-white border border-slate-200">
+              <span class="block text-[11px] font-bold text-slate-500 mb-0.5">Jawaban Kamu</span>
+              <span class="font-bold text-slate-900">${escapeHtml(uText)}</span>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="block text-[11px] font-bold text-emerald-700 mb-0.5">Kunci Jawaban</span>
+              <span class="font-bold text-emerald-950">${escapeHtml(cText)}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      if (q.type === 'MATCHING') {
+        const uMap = userAnswer && typeof userAnswer === 'object' ? userAnswer : {};
+        const rowsHtml = (q.pairs || [])
+          .map((p) => {
+            const uVal = uMap[p.id] || 'Belum dipilih';
+            const ok = uVal === p.right;
+            return `
+              <div class="p-2.5 rounded-xl bg-white border ${ok ? 'border-emerald-300' : 'border-slate-200'} text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <span class="font-bold text-slate-800">${escapeHtml(p.left)}</span>
+                <span class="text-xs">
+                  Kamu: <strong class="${ok ? 'text-emerald-700' : 'text-rose-700'}">${escapeHtml(uVal)}</strong> •
+                  Kunci: <strong class="text-emerald-800">${escapeHtml(p.right)}</strong>
+                </span>
+              </div>
+            `;
+          })
+          .join('');
+        return `<div class="space-y-2">${rowsHtml}</div>`;
+      }
+
+      if (q.type === 'TF') {
+        const uMap = userAnswer && typeof userAnswer === 'object' ? userAnswer : {};
+        const rowsHtml = (q.statements || [])
+          .map((st) => {
+            const uVal = uMap[st.id];
+            const uLabel = typeof uVal === 'boolean' ? (uVal ? 'Benar' : 'Salah') : 'Belum dipilih';
+            const cLabel = st.answer ? 'Benar' : 'Salah';
+            const ok = typeof uVal === 'boolean' && uVal === Boolean(st.answer);
+            return `
+              <div class="p-2.5 rounded-xl bg-white border ${ok ? 'border-emerald-300' : 'border-slate-200'} text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                <span class="font-bold text-slate-800">${escapeHtml(st.text)}</span>
+                <span class="text-xs shrink-0">
+                  Kamu: <strong class="${ok ? 'text-emerald-700' : 'text-rose-700'}">${escapeHtml(uLabel)}</strong> •
+                  Kunci: <strong class="text-emerald-800">${escapeHtml(cLabel)}</strong>
+                </span>
+              </div>
+            `;
+          })
+          .join('');
+        return `<div class="space-y-2">${rowsHtml}</div>`;
+      }
+
+      return '';
+    }
+
+    // ==================== 4. MODE GURU (KELOLA BANK SOAL & EDITOR) ====================
+    function openTeacherMode(returnTo = 'setup') {
+      viewBeforeTeacher = returnTo;
+      switchView('teacher');
+      renderTeacherList();
+    }
+
+    function renderTeacherList() {
+      const fMapel = document.getElementById('teacher-filter-mapel')?.value || 'ALL';
+      const fType = document.getElementById('teacher-filter-type')?.value || 'ALL';
+
+      const filtered = bankQuestions.filter((q) => {
+        const matchM = fMapel === 'ALL' || q.mapel === fMapel;
+        const matchT = fType === 'ALL' || q.type === fType;
+        return matchM && matchT;
+      });
+
+      document.getElementById('teacher-filtered-count').textContent = `Menampilkan ${filtered.length} soal`;
+      document.getElementById('teacher-total-bank-count').textContent = `Total Bank Soal: ${bankQuestions.length}`;
+
+      const listEl = document.getElementById('teacher-question-list');
+      listEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-10 bg-slate-50 rounded-2xl border border-dashed border-slate-300 text-sm font-bold text-slate-500">
+            Tidak ada soal yang cocok dengan filter yang dipilih.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((q, idx) => {
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl border border-slate-200 bg-slate-50/55 p-4 sm:p-5 space-y-2.5';
+
+        let answerSummary = '';
+        if (q.type === 'PG') {
+          answerSummary = `Kunci PG: <strong>${escapeHtml(q.answer)}</strong> (${escapeHtml(q.options?.[q.answer] || '')})`;
+        } else if (q.type === 'MATCHING') {
+          answerSummary = `Menjodohkan (${(q.pairs || []).length} pasangan)`;
+        } else if (q.type === 'TF') {
+          answerSummary = `Benar-Salah (${(q.statements || []).length} pernyataan)`;
+        }
+
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-display font-bold text-xs">#${idx + 1}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800 font-bold text-xs">${escapeHtml(q.mapel)}</span>
+              <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 font-bold text-xs">${escapeHtml(getTypeLabel(q.type))}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" data-edit-id="${q.id}" class="btn-t-edit px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-indigo-700 border border-slate-200 text-xs font-bold cursor-pointer">
+                ✏️ Edit
+              </button>
+              <button type="button" data-del-id="${q.id}" class="btn-t-del px-3 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-slate-200 text-xs font-bold cursor-pointer">
+                🗑️ Hapus
+              </button>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200/70 line-clamp-2">
+            <strong>Stimulus:</strong> ${escapeHtml(q.stimulus)}
+          </p>
+          <p class="font-bold text-slate-900 text-sm sm:text-base">${escapeHtml(q.prompt)}</p>
+          <p class="text-xs text-emerald-800 font-semibold">${answerSummary}</p>
+        `;
+
+        listEl.appendChild(card);
+      });
+
+      listEl.querySelectorAll('.btn-t-edit').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-edit-id');
+          const found = bankQuestions.find((item) => item.id === id);
+          if (found) openQuestionEditorModal(found);
+        });
+      });
+
+      listEl.querySelectorAll('.btn-t-del').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-del-id');
+          const found = bankQuestions.find((item) => item.id === id);
+          if (!found) return;
+
+          openConfirmModal(
+            'Hapus Soal Ini?',
+            `Soal "${found.prompt}" akan dihapus dari bank soal.`,
+            () => {
+              bankQuestions = bankQuestions.filter((item) => item.id !== id);
+              saveBankQuestions();
+              updateSetupMapelSummary();
+              renderHeader();
+              renderTeacherList();
+              showToast('Soal berhasil dihapus.', '🗑️');
+            }
+          );
+        });
+      });
+    }
+
+    function toggleEditorTypeFields(type) {
+      document.getElementById('editor-fields-pg').classList.toggle('hidden', type !== 'PG');
+      document.getElementById('editor-fields-matching').classList.toggle('hidden', type !== 'MATCHING');
+      document.getElementById('editor-fields-tf').classList.toggle('hidden', type !== 'TF');
+    }
+
+    function buildMatchingEditorRows(pairs = []) {
+      const container = document.getElementById('matching-editor-rows');
+      container.innerHTML = '';
+
+      for (let i = 0; i < 3; i += 1) {
+        const p = pairs[i] || { id: `pair-${i + 1}`, left: '', right: '' };
+        const row = document.createElement('div');
+        row.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+        row.innerHTML = `
+          <input type="text" data-m-left="${i}" value="${escapeHtml(p.left)}" placeholder="Pernyataan kiri ${i + 1}" class="px-3 py-2 rounded-xl border-2 border-slate-200 bg-white text-xs sm:text-sm" />
+          <input type="text" data-m-right="${i}" value="${escapeHtml(p.right)}" placeholder="Pasangan benar ${i + 1}" class="px-3 py-2 rounded-xl border-2 border-slate-200 bg-white text-xs sm:text-sm" />
+        `;
+        container.appendChild(row);
+      }
+    }
+
+    function buildTfEditorRows(statements = []) {
+      const container = document.getElementById('tf-editor-rows');
+      container.innerHTML = '';
+
+      for (let i = 0; i < 3; i += 1) {
+        const st = statements[i] || { id: `stmt-${i + 1}`, text: '', answer: true };
+        const row = document.createElement('div');
+        row.className = 'flex flex-col sm:flex-row gap-2';
+        row.innerHTML = `
+          <input type="text" data-tf-text="${i}" value="${escapeHtml(st.text)}" placeholder="Pernyataan ${i + 1}" class="flex-1 px-3 py-2 rounded-xl border-2 border-slate-200 bg-white text-xs sm:text-sm" />
+          <select data-tf-ans="${i}" class="px-3 py-2 rounded-xl border-2 border-slate-200 bg-white font-bold text-xs sm:text-sm">
+            <option value="true" ${st.answer === true ? 'selected' : ''}>Benar</option>
+            <option value="false" ${st.answer === false ? 'selected' : ''}>Salah</option>
+          </select>
+        `;
+        container.appendChild(row);
+      }
+    }
+
+    function openQuestionEditorModal(questionObj = null) {
+      document.getElementById('q-editor-error').classList.add('hidden');
+      document.getElementById('q-edit-id').value = questionObj ? questionObj.id : '';
+
+      const defaultMapel = document.getElementById('teacher-filter-mapel')?.value;
+      document.getElementById('q-edit-mapel').value = questionObj
+        ? questionObj.mapel
+        : (defaultMapel && defaultMapel !== 'ALL' ? defaultMapel : 'IPAS');
+
+      const qType = questionObj ? questionObj.type : 'PG';
+      document.getElementById('q-edit-type').value = qType;
+      toggleEditorTypeFields(qType);
+
+      document.getElementById('q-edit-stimulus').value = questionObj ? questionObj.stimulus : '';
+      document.getElementById('q-edit-prompt').value = questionObj ? questionObj.prompt : '';
+      document.getElementById('q-edit-pembahasan').value = questionObj ? (questionObj.pembahasan || '') : '';
+
+      // Isi field PG
+      document.getElementById('pg-opt-a').value = questionObj?.options?.A || '';
+      document.getElementById('pg-opt-b').value = questionObj?.options?.B || '';
+      document.getElementById('pg-opt-c').value = questionObj?.options?.C || '';
+      document.getElementById('pg-opt-d').value = questionObj?.options?.D || '';
+      document.getElementById('pg-key-select').value = questionObj?.answer || 'A';
+
+      // Isi field Menjodohkan
+      buildMatchingEditorRows(questionObj?.type === 'MATCHING' ? questionObj.pairs : []);
+      document.getElementById('matching-extra-choices').value =
+        questionObj?.type === 'MATCHING' ? (questionObj.extraChoices || []).join(', ') : '';
+
+      // Isi field Benar-Salah
+      buildTfEditorRows(questionObj?.type === 'TF' ? questionObj.statements : []);
+
+      document.getElementById('q-editor-title').textContent = questionObj ? 'Edit Soal' : 'Tambah Soal Baru';
+      document.getElementById('modal-q-editor').classList.remove('hidden');
+    }
+
+    function closeQuestionEditorModal() {
+      document.getElementById('modal-q-editor').classList.add('hidden');
+    }
+
+    function handleSaveQuestionEditor(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('q-editor-error');
+
+      const id = document.getElementById('q-edit-id').value.trim();
+      const mapel = document.getElementById('q-edit-mapel').value;
+      const type = document.getElementById('q-edit-type').value;
+      const stimulus = document.getElementById('q-edit-stimulus').value.trim();
+      const prompt = document.getElementById('q-edit-prompt').value.trim();
+      const pembahasan = document.getElementById('q-edit-pembahasan').value.trim();
+
+      if (!stimulus || !prompt) {
+        errEl.textContent = '⚠️ Stimulus dan pertanyaan soal wajib diisi.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const newQ = {
+        id: id || `custom-${type.toLowerCase()}-${Date.now()}`,
+        mapel,
+        type,
+        stimulus,
+        prompt,
+        pembahasan: pembahasan || 'Periksa kembali informasi pada stimulus untuk menemukan jawaban yang tepat.'
+      };
+
+      if (type === 'PG') {
+        const a = document.getElementById('pg-opt-a').value.trim();
+        const b = document.getElementById('pg-opt-b').value.trim();
+        const c = document.getElementById('pg-opt-c').value.trim();
+        const d = document.getElementById('pg-opt-d').value.trim();
+        const key = document.getElementById('pg-key-select').value;
+
+        if (!a || !b || !c || !d) {
+          errEl.textContent = '⚠️ Semua pilihan jawaban A, B, C, dan D wajib diisi untuk soal Pilihan Ganda.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        newQ.options = { A: a, B: b, C: c, D: d };
+        newQ.answer = key;
+      } else if (type === 'MATCHING') {
+        const pairs = [];
+        for (let i = 0; i < 3; i += 1) {
+          const left = document.querySelector(`[data-m-left="${i}"]`)?.value.trim() || '';
+          const right = document.querySelector(`[data-m-right="${i}"]`)?.value.trim() || '';
+          if (!left || !right) {
+            errEl.textContent = '⚠️ Lengkapi ketiga pasangan kiri dan kanan pada soal Menjodohkan.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          pairs.push({ id: `p-${i + 1}`, left, right });
+        }
+        const extraRaw = document.getElementById('matching-extra-choices').value || '';
+        const extraChoices = extraRaw
+          .split(',')
+          .map((s) => s.trim())
+          .filter(Boolean);
+
+        newQ.pairs = pairs;
+        newQ.extraChoices = extraChoices;
+      } else if (type === 'TF') {
+        const statements = [];
+        for (let i = 0; i < 3; i += 1) {
+          const text = document.querySelector(`[data-tf-text="${i}"]`)?.value.trim() || '';
+          const ansVal = document.querySelector(`[data-tf-ans="${i}"]`)?.value === 'true';
+          if (!text) {
+            errEl.textContent = '⚠️ Lengkapi ketiga pernyataan pada soal Benar-Salah.';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          statements.push({ id: `s-${i + 1}`, text, answer: ansVal });
+        }
+        newQ.statements = statements;
+      }
+
+      errEl.classList.add('hidden');
+
+      if (id) {
+        bankQuestions = bankQuestions.map((item) => (item.id === id ? newQ : item));
+        showToast('Soal berhasil diperbarui!', '✅');
+      } else {
+        bankQuestions.push(newQ);
+        showToast('Soal baru berhasil ditambahkan!', '🎉');
+      }
+
+      saveBankQuestions();
+      updateSetupMapelSummary();
+      renderHeader();
+      if (currentView === 'teacher') renderTeacherList();
+      closeQuestionEditorModal();
+    }
+
+    // ==================== MODAL KONFIRMASI AKSI ====================
+    function openConfirmModal(title, desc, onOk) {
+      document.getElementById('confirm-action-title').textContent = title;
+      document.getElementById('confirm-action-desc').textContent = desc;
+      confirmCallback = onOk;
+      document.getElementById('modal-confirm-action').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('modal-confirm-action').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    // ==================== EVENT BINDING ====================
+    function initEventListeners() {
+      // Setup
+      document.getElementById('setup-form')?.addEventListener('submit', handleStartExamSubmit);
+      document.getElementById('select-mapel')?.addEventListener('change', updateSetupMapelSummary);
+
+      document.querySelectorAll('.durasi-preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setDurationMinutes(btn.getAttribute('data-min'));
+        });
+      });
+
+      document.getElementById('input-durasi-custom')?.addEventListener('change', (e) => {
+        setDurationMinutes(e.target.value);
+      });
+
+      document.getElementById('btn-setup-open-bank')?.addEventListener('click', () => {
+        openTeacherMode('setup');
+      });
+
+      // Exam
+      document.getElementById('btn-q-prev')?.addEventListener('click', () => {
+        if (examState.currentIndex > 0) {
+          examState.currentIndex -= 1;
+          renderExamScreen();
+        }
+      });
+
+      document.getElementById('btn-q-next')?.addEventListener('click', () => {
+        if (examState.currentIndex < examState.questions.length - 1) {
+          examState.currentIndex += 1;
+          renderExamScreen();
+        }
+      });
+
+      document.getElementById('btn-q-doubt')?.addEventListener('click', () => {
+        const q = examState.questions[examState.currentIndex];
+        if (!q) return;
+        if (examState.doubts[q.id]) {
+          delete examState.doubts[q.id];
+          showToast('Tanda ragu-ragu dilepas.', '👍');
+        } else {
+          examState.doubts[q.id] = true;
+          showToast('Soal ditandai ragu-ragu.', '🤔');
+        }
+        renderExamScreen();
+      });
+
+      // Submit modal
+      document.getElementById('btn-open-submit-modal')?.addEventListener('click', openSubmitModal);
+      document.getElementById('btn-cancel-submit-modal')?.addEventListener('click', closeSubmitModal);
+      document.getElementById('btn-confirm-submit-modal')?.addEventListener('click', () => submitExam(false));
+
+      // Result
+      document.getElementById('btn-retry-exam')?.addEventListener('click', () => {
+        if (!lastResult) return;
+        const freshList = structuredClone(getQuestionsForMapel(lastResult.mapel));
+        if (freshList.length === 0) {
+          showToast('Soal kosong untuk mapel ini.', '⚠️');
+          return;
+        }
+        const dur = examState.durationMinutes || 40;
+        examState = {
+          studentName: lastResult.studentName,
+          studentClass: lastResult.studentClass,
+          mapel: lastResult.mapel,
+          durationMinutes: dur,
+          remainingSeconds: dur * 60,
+          questions: freshList,
+          currentIndex: 0,
+          answers: {},
+          doubts: {}
+        };
+        switchView('exam');
+        renderExamScreen();
+        startTimer();
+        showToast('Latihan diulang! Semoga nilai makin meningkat.', '🔄');
+      });
+
+      document.getElementById('btn-change-subject')?.addEventListener('click', () => {
+        stopTimer();
+        switchView('setup');
+        updateSetupMapelSummary();
+      });
+
+      document.querySelectorAll('.review-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          reviewFilter = btn.getAttribute('data-filter') || 'ALL';
+          renderResultScreen();
+        });
+      });
+
+      // Teacher mode
+      document.getElementById('btn-teacher-back')?.addEventListener('click', () => {
+        switchView(viewBeforeTeacher);
+        if (viewBeforeTeacher === 'setup') updateSetupMapelSummary();
+        if (viewBeforeTeacher === 'exam') renderExamScreen();
+      });
+
+      document.getElementById('teacher-filter-mapel')?.addEventListener('change', renderTeacherList);
+      document.getElementById('teacher-filter-type')?.addEventListener('change', renderTeacherList);
+
+      document.getElementById('btn-teacher-add-q')?.addEventListener('click', () => {
+        openQuestionEditorModal(null);
+      });
+
+      document.getElementById('btn-teacher-reset-q')?.addEventListener('click', () => {
+        openConfirmModal(
+          'Reset ke 75 Soal Bawaan?',
+          'Semua soal tambahan atau perubahan di bank soal akan dikembalikan ke 75 soal bawaan Kelas 5 SD/MI.',
+          () => {
+            bankQuestions = structuredClone(DEFAULT_BANK_75);
+            saveBankQuestions();
+            updateSetupMapelSummary();
+            renderHeader();
+            renderTeacherList();
+            showToast('Bank soal direset ke 75 soal bawaan!', '♻️');
+          }
+        );
+      });
+
+      // Question Editor modal
+      document.getElementById('q-edit-type')?.addEventListener('change', (e) => {
+        toggleEditorTypeFields(e.target.value);
+      });
+      document.getElementById('form-q-editor')?.addEventListener('submit', handleSaveQuestionEditor);
+      document.getElementById('btn-close-q-editor')?.addEventListener('click', closeQuestionEditorModal);
+      document.getElementById('btn-cancel-q-editor')?.addEventListener('click', closeQuestionEditorModal);
+
+      // Confirm modal
+      document.getElementById('btn-confirm-action-cancel')?.addEventListener('click', closeConfirmModal);
+      document.getElementById('btn-confirm-action-ok')?.addEventListener('click', () => {
+        const cb = confirmCallback;
+        closeConfirmModal();
+        if (typeof cb === 'function') cb();
+      });
+    }
+
+    // ==================== STARTUP ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadBankQuestions();
+      initEventListeners();
+      setDurationMinutes(40);
+      updateSetupMapelSummary();
+      switchView('setup');
+    });
+  </script>
+</body>
+</html>
